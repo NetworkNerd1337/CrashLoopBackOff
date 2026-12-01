@@ -1,0 +1,54 @@
+# crashloop-app — the healthy baseline Deployment.
+# Two replicas, the image built in Lab 00, liveness and readiness
+# probes on the endpoints the app actually serves. Every later lab
+# starts from this file and changes one thing.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: crashloop-app
+  namespace: demo
+  labels:
+    app: crashloop-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: crashloop-app
+  template:
+    metadata:
+      labels:
+        app: crashloop-app
+    spec:
+      containers:
+        - name: app
+          image: crashloop-app:1.0.0
+          # The image lives only in the kind nodes (loaded with
+          # `kind load docker-image` in Lab 00). There is no registry
+          # to pull from, so do not let Kubernetes try.
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5000
+          env:
+            - name: APP_GREETING
+              value: "Hello from Kubernetes!"
+            - name: APP_VERSION
+              value: "1.0.0"
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 5000
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: 5000
+            initialDelaySeconds: 5
+            periodSeconds: 5

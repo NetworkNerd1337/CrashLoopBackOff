@@ -1,0 +1,21 @@
+# CAPSTONE — fault 3 of 4: the claim asks for a StorageClass
+# that does not exist.
+#
+# There is no StorageClass called fast-ssd in a kind cluster, so
+# this claim stays Pending and the pod that needs it never starts.
+# The Deployment's image fault hides this one at first — you only
+# see it once the pods try to start.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: app-data
+  namespace: demo
+  labels:
+    app: crashloop-app
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+  storageClassName: fast-ssd

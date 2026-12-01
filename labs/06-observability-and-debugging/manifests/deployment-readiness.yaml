@@ -1,0 +1,58 @@
+# A Deployment whose readiness probe points at a path that does
+# not exist — used in Lab 06 to show the difference between
+# readiness and liveness.
+#
+# The liveness probe (/health) passes, so the container is never
+# restarted. The readiness probe (/healthz) always fails, so the
+# pod is Running but never Ready — and the Service sends it no
+# traffic. A pod can be alive and still be useless, and this is
+# what that looks like. Compare with Lab 02's bad-liveness fault,
+# where the same mistake on the liveness probe restarts the pod
+# instead.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: crashloop-app
+  namespace: demo
+  labels:
+    app: crashloop-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: crashloop-app
+  template:
+    metadata:
+      labels:
+        app: crashloop-app
+    spec:
+      containers:
+        - name: app
+          image: crashloop-app:1.0.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5000
+          env:
+            - name: APP_GREETING
+              value: "Hello from Kubernetes!"
+            - name: APP_VERSION
+              value: "1.0.0"
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 5000
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 5000
+            initialDelaySeconds: 5
+            periodSeconds: 5

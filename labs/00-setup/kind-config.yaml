@@ -1,0 +1,32 @@
+# kind cluster for the CrashLoopBackOff labs.
+#
+# One control-plane node and two workers, Kubernetes v1.37.0 — the
+# node image is pinned by digest, as the kind release notes
+# require, so the cluster you build today is the cluster the labs
+# were written against.
+#
+# The control-plane node maps host ports 80 and 443 into the
+# cluster. That is how the ingress controller (installed in Lab 00)
+# is reachable from your laptop: it listens on the node's ports 80
+# and 443 via hostPort, and these mappings forward your laptop's
+# ports 80 and 443 to the node.
+#
+# If ports 80 or 443 are already in use on your laptop, change the
+# hostPort values here (for example 8080 and 8443) and use those
+# ports in Lab 04 instead.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+nodes:
+  - role: control-plane
+    image: kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5
+    extraPortMappings:
+      - containerPort: 80
+        hostPort: 80
+        protocol: TCP
+      - containerPort: 443
+        hostPort: 443
+        protocol: TCP
+  - role: worker
+    image: kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5
+  - role: worker
+    image: kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5
