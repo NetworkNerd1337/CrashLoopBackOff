@@ -1,0 +1,72 @@
+# BROKEN — the ConfigMap is mounted in the wrong place.
+#
+# Everything here is valid and the pods start and serve traffic.
+# But the ConfigMap is mounted at /etc/app-config while the app
+# reads its greeting from /config/APP_GREETING (CONFIG_FILE), so
+# the file is never found and the app falls back to the environment
+# variable. The app still works — it just says the wrong greeting,
+# and /info reports greeting_source "environment" instead of
+# "configmap". This is the sneakiest kind of config fault: nothing
+# errors, the behaviour is just wrong. The only way to catch it is
+# to check what the app actually sees.
+# Fix: change mountPath back to /config.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: crashloop-app
+  namespace: demo
+  labels:
+    app: crashloop-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: crashloop-app
+  template:
+    metadata:
+      labels:
+        app: crashloop-app
+    spec:
+      containers:
+        - name: app
+          image: crashloop-app:1.0.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5000
+          envFrom:
+            - configMapRef:
+                name: app-config
+            - secretRef:
+                name: app-secret
+          env:
+            - name: APP_VERSION
+              value: "1.0.0"
+            - name: CONFIG_FILE
+              value: "/config/APP_GREETING"
+          volumeMounts:
+            - name: app-config
+              mountPath: /etc/app-config
+              readOnly: true
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 5000
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: 5000
+            initialDelaySeconds: 5
+            periodSeconds: 5
+      volumes:
+        - name: app-config
+          configMap:
+            name: app-config

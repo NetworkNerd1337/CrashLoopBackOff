@@ -1,0 +1,89 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python3 -m pip install -r requirements.txt
+
+      - name: Compile every Python file
+        run: |
+          find . -name '*.py' -not -path './.git/*' -not -path './.venv/*' -print0 \
+            | xargs -0 python3 -m py_compile
+
+      - name: Validate every YAML file
+        run: |
+          python3 -m pip install pyyaml
+          python3 -c "
+          import glob, sys, yaml
+          bad = []
+          # The ** glob skips hidden directories, so .github needs its
+          # own pattern — otherwise the workflow files themselves are
+          # never validated.
+          patterns = ['**/*.yml', '**/*.yaml',
+                      '.github/**/*.yml', '.github/**/*.yaml']
+          paths = sorted({p for pat in patterns
+                          for p in glob.glob(pat, recursive=True)})
+          for path in paths:
+              if '.git/' in path or '.venv/' in path:
+                  continue
+              try:
+                  with open(path) as f:
+                      yaml.safe_load(f)
+              except yaml.YAMLError as exc:
+                  bad.append((path, exc))
+          if bad:
+              for path, exc in bad:
+                  print(f'{path}: {exc}')
+              sys.exit(1)
+          print(f'All {len(paths)} YAML files are valid.')
+          "
+
+      - name: Syntax-check every shell script
+        run: |
+          find . -name '*.sh' -not -path './.git/*' -print0 \
+            | xargs -0 -n1 bash -n
+
+      - name: Install kubeconform
+        run: |
+          curl -fsSL https://github.com/yannh/kubeconform/releases/download/v0.8.0/kubeconform-linux-amd64.tar.gz \
+            -o /tmp/kubeconform.tar.gz
+          tar -xzf /tmp/kubeconform.tar.gz -C /tmp
+          /tmp/kubeconform -v
+
+      - name: Validate every Kubernetes manifest with kubeconform
+        run: |
+          # Every manifest under labs/ except the kind cluster config
+          # (kind.x-k8s.io/v1alpha4 is not a Kubernetes API object,
+          # so kubeconform cannot validate it — the YAML step above
+          # already parses it).
+          #
+          # kubeconform is the schema validator here, deliberately:
+          # `kubectl apply --dry-run=client` cannot run without a
+          # cluster at all — it fetches the server's API group list
+          # and OpenAPI schema even for a client-side dry run, and
+          # fails without a reachable API server (verified locally
+          # against kubectl v1.37.3). kubeconform validates against
+          # the published Kubernetes 1.37 JSON schemas instead, so
+          # this job needs no cluster and no Docker.
+          find labs -name '*.yaml' -not -path 'labs/00-setup/*' -print0 \
+            | xargs -0 /tmp/kubeconform \
+              -kubernetes-version 1.37.0 -strict -output text
+
+      - name: Run the app tests
+        run: |
+          python3 -m pytest app/tests -v

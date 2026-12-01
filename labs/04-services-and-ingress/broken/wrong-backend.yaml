@@ -1,0 +1,28 @@
+# BROKEN — the Ingress points at a Service that does not exist.
+#
+# The Ingress itself applies cleanly and the controller accepts it.
+# But its backend names a Service called crashloop-web, and there
+# is no such Service. The controller has nowhere to send traffic,
+# so http://app.local/ returns a 502 or 503 from nginx while the
+# app itself is healthy behind its own (correct) Service.
+# Fix: change the backend service name to crashloop-app.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: crashloop-app
+  namespace: demo
+  labels:
+    app: crashloop-app
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: app.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: crashloop-web
+                port:
+                  number: 80

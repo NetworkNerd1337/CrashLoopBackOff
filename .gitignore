@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# kind / kubectl
+*.kubeconfig
+
+# Docker
+.dockerignore
+
+# Editor and OS
+.DS_Store
+*.swp
+*.swo
+*~

@@ -1,0 +1,27 @@
+# CAPSTONE — fault 4 of 4: the Ingress points at a Service that
+# does not exist.
+#
+# The Ingress applies cleanly and the controller accepts it, but
+# its backend names crashloop-web. Even after the Deployment, the
+# Service, and the PVC are fixed, http://app.local/ still returns
+# a 502/503 from nginx until this is corrected.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: crashloop-app
+  namespace: demo
+  labels:
+    app: crashloop-app
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: app.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: crashloop-web
+                port:
+                  number: 80

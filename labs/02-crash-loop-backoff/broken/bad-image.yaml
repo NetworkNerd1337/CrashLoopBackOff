@@ -1,0 +1,53 @@
+# BROKEN — fault 1 of 5: the image tag does not exist.
+#
+# Nothing in this file is wrong except the tag. The image
+# `crashloop-app:v9.9.9` was never built and never loaded into the
+# cluster, so the kubelet cannot pull it. Expect ImagePullBackOff.
+# Fix: change the tag back to 1.0.0 (see fixed/deployment.yaml).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: crashloop-app
+  namespace: demo
+  labels:
+    app: crashloop-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: crashloop-app
+  template:
+    metadata:
+      labels:
+        app: crashloop-app
+    spec:
+      containers:
+        - name: app
+          image: crashloop-app:v9.9.9
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5000
+          env:
+            - name: APP_GREETING
+              value: "Hello from Kubernetes!"
+            - name: APP_VERSION
+              value: "1.0.0"
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 5000
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: 5000
+            initialDelaySeconds: 5
+            periodSeconds: 5

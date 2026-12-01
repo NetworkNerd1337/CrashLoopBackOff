@@ -1,0 +1,64 @@
+# crashloop-app with its data directory on persistent storage.
+#
+# One replica only — the claim is ReadWriteOnce, and a second pod
+# could not mount the same volume. The visit counter in /data
+# survives a pod restart now: delete the pod, the Deployment makes
+# a new one, and the count picks up where it left off.
+# DATA_DIR is set explicitly so the wiring is visible, even though
+# /data is the app's default.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: crashloop-app
+  namespace: demo
+  labels:
+    app: crashloop-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: crashloop-app
+  template:
+    metadata:
+      labels:
+        app: crashloop-app
+    spec:
+      containers:
+        - name: app
+          image: crashloop-app:1.0.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5000
+          env:
+            - name: APP_GREETING
+              value: "Hello from Kubernetes!"
+            - name: APP_VERSION
+              value: "1.0.0"
+            - name: DATA_DIR
+              value: "/data"
+          volumeMounts:
+            - name: app-data
+              mountPath: /data
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 5000
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: 5000
+            initialDelaySeconds: 5
+            periodSeconds: 5
+      volumes:
+        - name: app-data
+          persistentVolumeClaim:
+            claimName: app-data

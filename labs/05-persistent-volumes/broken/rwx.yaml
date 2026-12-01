@@ -1,0 +1,22 @@
+# BROKEN — the access mode the provisioner cannot provide.
+#
+# kind's local-path provisioner only supports ReadWriteOnce: a
+# directory on one node. ReadWriteMany means "many nodes at once",
+# which a local directory cannot do, so the provisioner never
+# provisions and the claim sits in Pending forever. The size and
+# the class are fine — the access mode is the fault.
+# Fix: change the access mode to ReadWriteOnce.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: app-data
+  namespace: demo
+  labels:
+    app: crashloop-app
+spec:
+  accessModes:
+    - ReadWriteMany
+  resources:
+    requests:
+      storage: 1Gi
+  storageClassName: standard

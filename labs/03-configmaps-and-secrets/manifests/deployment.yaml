@@ -1,0 +1,69 @@
+# crashloop-app wired to ConfigMap and Secret.
+#
+# - envFrom loads every ConfigMap key and every Secret key as an
+#   environment variable (APP_GREETING, LOG_LEVEL, API_KEY).
+# - The ConfigMap is also mounted at /config, so the app reads its
+#   greeting from the file /config/APP_GREETING — the file wins over
+#   the environment variable. /info shows which source won.
+# - CONFIG_FILE tells the app which file to read. A ConfigMap
+#   volume creates one file per key, named after the key.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: crashloop-app
+  namespace: demo
+  labels:
+    app: crashloop-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: crashloop-app
+  template:
+    metadata:
+      labels:
+        app: crashloop-app
+    spec:
+      containers:
+        - name: app
+          image: crashloop-app:1.0.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5000
+          envFrom:
+            - configMapRef:
+                name: app-config
+            - secretRef:
+                name: app-secret
+          env:
+            - name: APP_VERSION
+              value: "1.0.0"
+            - name: CONFIG_FILE
+              value: "/config/APP_GREETING"
+          volumeMounts:
+            - name: app-config
+              mountPath: /config
+              readOnly: true
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 5000
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: 5000
+            initialDelaySeconds: 5
+            periodSeconds: 5
+      volumes:
+        - name: app-config
+          configMap:
+            name: app-config
