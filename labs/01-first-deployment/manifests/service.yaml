@@ -1,6 +1,6 @@
 # The Service in front of the app: a stable address inside the
 # cluster, port 80 on the outside, port 5000 on the pods. The
-# selector must match the pods' labels exactly — Lab 04 breaks
+# selector must match the pods' labels exactly. Lab 04 breaks
 # this on purpose.
 apiVersion: v1
 kind: Service

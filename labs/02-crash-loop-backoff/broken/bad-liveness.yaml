@@ -1,8 +1,8 @@
-# BROKEN — fault 5 of 5: the liveness probe checks a path that
+# BROKEN: fault 5 of 5: the liveness probe checks a path that
 # does not exist.
 #
 # The app serves /health, not /healthz. The probe gets a 404, so
-# Kubernetes decides the container is dead and restarts it — over
+# Kubernetes decides the container is dead and restarts it, over
 # and over, even though the app is running fine and would answer
 # /health happily. Expect `Liveness probe failed` events and a
 # growing restart count, while `kubectl logs` shows a healthy app.

@@ -1,9 +1,9 @@
-# BROKEN — fault 4 of 5: the app allocates more memory than its limit.
+# BROKEN: fault 4 of 5: the app allocates more memory than its limit.
 #
 # ALLOCATE_MB=512 makes the app hold 512 MB at startup, while the
 # pod's memory limit is 256Mi. The kernel's OOM-killer ends the
 # container (exit code 137, reason OOMKilled) and the kubelet
-# restarts it — CrashLoopBackOff. The app code is fine; the
+# restarts it: CrashLoopBackOff. The app code is fine; the
 # configuration asks for more memory than the pod is allowed.
 # Expect `OOMKilled` and exit code 137 in `kubectl describe pod`.
 # Fix: remove ALLOCATE_MB and restore the 256Mi limit

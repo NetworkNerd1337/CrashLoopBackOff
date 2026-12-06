@@ -1,9 +1,9 @@
-# BROKEN — fault 3 of 5: the required environment variable is missing.
+# BROKEN: fault 3 of 5: the required environment variable is missing.
 #
 # crashloop-app reads APP_GREETING at startup and crashes with a
 # KeyError if it is not set. This Deployment sets APP_VERSION but
 # never sets APP_GREETING, so every container exits at startup and
-# the kubelet restarts it — CrashLoopBackOff. Expect a Python
+# the kubelet restarts it: CrashLoopBackOff. Expect a Python
 # KeyError traceback in `kubectl logs --previous`.
 # Fix: add the APP_GREETING variable (see fixed/deployment.yaml).
 apiVersion: apps/v1

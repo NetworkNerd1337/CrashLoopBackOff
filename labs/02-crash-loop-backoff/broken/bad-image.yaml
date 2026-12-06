@@ -1,4 +1,4 @@
-# BROKEN — fault 1 of 5: the image tag does not exist.
+# BROKEN: fault 1 of 5: the image tag does not exist.
 #
 # Nothing in this file is wrong except the tag. The image
 # `crashloop-app:v9.9.9` was never built and never loaded into the

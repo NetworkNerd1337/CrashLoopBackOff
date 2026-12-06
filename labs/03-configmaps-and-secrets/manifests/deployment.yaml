@@ -3,7 +3,7 @@
 # - envFrom loads every ConfigMap key and every Secret key as an
 #   environment variable (APP_GREETING, LOG_LEVEL, API_KEY).
 # - The ConfigMap is also mounted at /config, so the app reads its
-#   greeting from the file /config/APP_GREETING — the file wins over
+#   greeting from the file /config/APP_GREETING; the file wins over
 #   the environment variable. /info shows which source won.
 # - CONFIG_FILE tells the app which file to read. A ConfigMap
 #   volume creates one file per key, named after the key.

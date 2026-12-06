@@ -1,4 +1,4 @@
-# Incident report — fill this in during the capstone, after the
+# Incident report: fill this in during the capstone, after the
 # app is healthy again. A good report is what turns a fixed
 # incident into knowledge the next person can use. Write it for
 # someone who was not in the room.
@@ -12,9 +12,9 @@
 <!-- Clock times, in order. What you observed, what you ran, what
 you found, what you changed. Include the commands that mattered. -->
 
-- HH:MM —
-- HH:MM —
-- HH:MM —
+- HH:MM,
+- HH:MM,
+- HH:MM,
 
 ## Root causes
 
@@ -33,7 +33,7 @@ wrong, why it broke the app, and how you proved it. -->
 
 <!-- For each fault: the command or observation that revealed it
 (`kubectl describe`, `kubectl logs`, `kubectl get endpoints`,
-the Ingress 503 — whatever it was), and what the output said. -->
+the Ingress 503: whatever it was), and what the output said. -->
 
 ## Fixes applied
 
@@ -42,7 +42,7 @@ applied. -->
 
 ## What would have caught this earlier
 
-<!-- A check, a test, a review step, a validation in CI — one per
+<!-- A check, a test, a review step, a validation in CI; one per
 fault if you can. This is the most useful section in the report. -->
 
 ## Follow-ups

@@ -1,10 +1,10 @@
-# BROKEN — the ConfigMap key name is wrong.
+# BROKEN: the ConfigMap key name is wrong.
 #
 # The ConfigMap's key is APP_GREETING, but this Deployment asks for
 # a key called GREETING, which does not exist. Kubernetes refuses to
 # start the container at all: CreateContainerConfigError, and the
 # pod never gets a container to run. Nothing is wrong with the app
-# or the ConfigMap — the reference is misspelled.
+# or the ConfigMap: the reference is misspelled.
 # Fix: change the key to APP_GREETING.
 apiVersion: apps/v1
 kind: Deployment

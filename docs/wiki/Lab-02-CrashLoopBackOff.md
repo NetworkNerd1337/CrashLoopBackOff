@@ -1,21 +1,21 @@
-# Lab 02 — CrashLoopBackOff
+# Lab 02: CrashLoopBackOff
 
 Break the app in the five classic ways, and learn the diagnostic loop that fixes all of them.
 
 | Time | Level | You need first |
 | --- | --- | --- |
-| About 1 hour | Novice | Lab 01 — a healthy app you can break |
+| About 1 hour | Novice | Lab 01: a healthy app you can break |
 
 ## Purpose
 
-`CrashLoopBackOff` is the status you will see more than any other in a Kubernetes career, and it is never the diagnosis — it is the symptom. The diagnosis is always one command away, and this lab teaches you which one.
+`CrashLoopBackOff` is the status you will see more than any other in a Kubernetes career, and it is never the diagnosis; it is the symptom. The diagnosis is always one command away, and this lab teaches you which one.
 
 ## Concepts
 
 - **The diagnostic loop, in order:** `kubectl get pods` (what is the status?) → `kubectl describe pod` (what happened? read Events and Last State) → `kubectl logs` (what did the app say?) → `kubectl logs --previous` (what did the *dead* container say?) → `kubectl get events` (what else happened?).
-- **The five faults, one cause each:** a tag that does not exist (ImagePullBackOff, no logs — the container never started); a command that exits immediately (exit code 1); a missing environment variable (KeyError in the logs); memory over the limit (OOMKilled, exit code 137, clean logs); a liveness probe on a path that does not exist (restarts with clean logs — Kubernetes killing a healthy container).
+- **The five faults, one cause each:** a tag that does not exist (ImagePullBackOff, no logs; the container never started); a command that exits immediately (exit code 1); a missing environment variable (KeyError in the logs); memory over the limit (OOMKilled, exit code 137, clean logs); a liveness probe on a path that does not exist (restarts with clean logs. Kubernetes killing a healthy container).
 - **Four of the five faults share a status.** `CrashLoopBackOff` tells you the container keeps dying; it never tells you why. The logs do.
-- **The restart delay grows.** After a crash the kubelet waits 10 seconds, then 20, then 40, doubling up to 5 minutes. That wait is the "BackOff". Do not wait it out — the evidence is available immediately.
+- **The restart delay grows.** After a crash the kubelet waits 10 seconds, then 20, then 40, doubling up to 5 minutes. That wait is the "BackOff". Do not wait it out; the evidence is available immediately.
 
 ```mermaid
 flowchart LR
@@ -23,8 +23,8 @@ flowchart LR
     classDef gate fill:#1A1A1A,stroke:#C9A86A,stroke-width:2px,color:#E5E5E5
     classDef live fill:#0F2A4A,stroke:#38BDF8,stroke-width:2px,color:#E5E5E5
     classDef you fill:#14532D,stroke:#22C55E,stroke-width:2px,color:#E5E5E5
-    GET[kubectl get pods — the status]:::live --> DESC[kubectl describe — Events, exit code]:::gate
-    DESC --> LOGS[kubectl logs --previous — the dead container]:::code
+    GET[kubectl get pods: the status]:::live --> DESC[kubectl describe (Events, exit code]:::gate
+    DESC --> LOGS[kubectl logs --previous) the dead container]:::code
     LOGS --> FIX[Fix the manifest, apply, prove it]:::you
 ```
 
@@ -38,9 +38,9 @@ flowchart LR
 ## Gotchas
 
 - **Two faults can look identical.** Faults 2, 3, 4, and 5 all show `CrashLoopBackOff`. Never diagnose from the status column alone.
-- **`kubectl logs` without `--previous` shows the current container only.** If it just started, the output is empty — that does not mean there is nothing to see.
+- **`kubectl logs` without `--previous` shows the current container only.** If it just started, the output is empty; that does not mean there is nothing to see.
 - **A pod in CrashLoopBackOff still has a name you can use.** `kubectl logs` and `kubectl describe` work on a pod in any state.
 
 Full steps: [labs/02-crash-loop-backoff/README.md](https://github.com/NetworkNerd1337/CrashLoopBackOff/blob/main/labs/02-crash-loop-backoff/README.md)
 
-**Next:** [Lab 03 — ConfigMaps and Secrets](Lab-03-ConfigMaps-and-Secrets)
+**Next:** [Lab 03: ConfigMaps and Secrets](Lab-03-ConfigMaps-and-Secrets)

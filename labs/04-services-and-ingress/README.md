@@ -1,4 +1,4 @@
-# Lab 04 — Services and Ingress
+# Lab 04: Services and Ingress
 
 Give the app a front door: how Services find pods, how DNS works
 inside the cluster, and how an Ingress routes the outside world
@@ -6,12 +6,12 @@ to the right Service.
 
 > **Purpose:** Lab 01's port-forward was a debugging trick. A real
 > app needs a real address. This lab is the networking spine of the
-> repo: Service discovery, DNS, and Ingress — and three faults
+> repo: Service discovery, DNS, and Ingress, and three faults
 > that each break a different link in the chain.
 
 | Time | Level | You need first |
 | --- | --- | --- |
-| About 1 hour | Novice | Lab 03 — the app is healthy, the ingress controller is installed |
+| About 1 hour | Novice | Lab 03: the app is healthy, the ingress controller is installed |
 
 ## How the pieces fit
 
@@ -21,22 +21,22 @@ to the right Service.
   curl http://app.local/  ---->  [ingress-nginx controller]
                                       |  Ingress: host app.local
                                       v  -> Service crashloop-app:80
-                                 [Service — ClusterIP]
+                                 [Service: ClusterIP]
                                       |  selector app: crashloop-app
                                       v
                                  [Pod :5000]  [Pod :5000]
 ```
 
-- **Service** — a stable virtual IP (ClusterIP) and a DNS name
+- **Service**: a stable virtual IP (ClusterIP) and a DNS name
   (`crashloop-app.demo.svc.cluster.local`). It forwards to pods
   whose labels match its selector. The list of matching pods is
   the Endpoints object; an empty Endpoints list means the Service
   has nothing to forward to.
-- **DNS** — every Service gets a DNS name inside the cluster,
+- **DNS**: every Service gets a DNS name inside the cluster,
   served by CoreDNS. Pods resolve Service names to ClusterIPs.
   If a pod cannot resolve a name, the problem is DNS or the
-  Service name — not the app.
-- **Ingress** — a set of routing rules ("host app.local, path /,
+  Service name: not the app.
+- **Ingress**: a set of routing rules ("host app.local, path /,
   send it to Service crashloop-app"). An Ingress does nothing on
   its own: a controller (here ingress-nginx, installed in Lab 00)
   reads it and configures itself. The `ingressClassName: nginx`
@@ -62,7 +62,7 @@ kubectl -n demo get endpoints crashloop-app
 ```
 
 `get endpoints` should list two pod IPs. If it is empty, stop
-here — an empty Endpoints list is the symptom of fault 1, and
+here: an empty Endpoints list is the symptom of fault 1, and
 you will see it again below.
 
 ### 2. Test DNS from inside the cluster
@@ -107,7 +107,7 @@ the control-plane node (the extraPortMappings from Lab 00) →
 the ingress-nginx controller (hostPort 80) → the Ingress rule →
 the Service → a pod. If it works, the whole chain works.
 
-### 4. Fault 1 — the Service selector matches no pods
+### 4. Fault 1; the Service selector matches no pods
 
 ```bash
 kubectl apply -f broken/wrong-selector.yaml
@@ -115,7 +115,7 @@ kubectl -n demo get endpoints crashloop-app
 ```
 
 The Endpoints list is empty. The Service exists, the pods exist,
-and nothing connects them — the selector says `app:
+and nothing connects them: the selector says `app:
 crashloop-web` while the pods are labelled `app: crashloop-app`.
 
 ```bash
@@ -131,14 +131,14 @@ endpoints` is the one command that shows this fault directly.
 Fix: re-apply `manifests/service.yaml`, then confirm the
 Endpoints list has two IPs again.
 
-### 5. Fault 2 — the Service forwards to the wrong port
+### 5. Fault 2 (the Service forwards to the wrong port
 
 ```bash
 kubectl apply -f broken/wrong-port.yaml
 kubectl -n demo get endpoints crashloop-app
 ```
 
-The Endpoints list has two IPs — the selector is right this
+The Endpoints list has two IPs) the selector is right this
 time. But `targetPort: 9999` sends traffic to a port nothing
 listens on (the app listens on 5000):
 
@@ -147,21 +147,21 @@ curl http://app.local/
 ```
 
 Connection refused. The failure looks like the app is down, but
-the app is healthy — the Service is delivering traffic to the
+the app is healthy: the Service is delivering traffic to the
 wrong port. `kubectl describe service` shows the port mapping;
 compare `port: 80` with `targetPort: 9999` and then with the
 container's `containerPort: 5000` in the Deployment.
 
 Fix: re-apply `manifests/service.yaml`.
 
-### 6. Fault 3 — the Ingress points at a Service that does not exist
+### 6. Fault 3; the Ingress points at a Service that does not exist
 
 ```bash
 kubectl apply -f broken/wrong-backend.yaml
 curl http://app.local/
 ```
 
-The Ingress applies cleanly — Kubernetes does not check that the
+The Ingress applies cleanly: Kubernetes does not check that the
 backend Service exists when you apply it. The controller accepts
 the rule and has nowhere to send traffic, so nginx answers with a
 `503 Service Temporarily Unavailable` (or 502, depending on the
@@ -178,12 +178,12 @@ The controller's log shows the backend lookup failing. Fix: re-apply
 
 ## Expected output
 
-- `kubectl -n demo get endpoints crashloop-app` — two pod IPs.
-- `nslookup crashloop-app` from a debug pod — the Service
+- `kubectl -n demo get endpoints crashloop-app`: two pod IPs.
+- `nslookup crashloop-app` from a debug pod; the Service
   ClusterIP.
-- `curl http://app.local/` — the app JSON, greeting "Hello from
+- `curl http://app.local/`: the app JSON, greeting "Hello from
   a ConfigMap!".
-- `curl http://app.local/health` — `{"status": "ok"}`.
+- `curl http://app.local/health`: `{"status": "ok"}`.
 
 ## Check your work
 
@@ -198,7 +198,7 @@ The controller's log shows the backend lookup failing. Fix: re-apply
       you found it by comparing targetPort with containerPort.
 - [ ] Fault 3: a 503 from nginx with a healthy app, and you found
       it in the Ingress backend name.
-- [ ] `bash ../../tools/check-app.sh` — all four checks PASS.
+- [ ] `bash ../../tools/check-app.sh`; all four checks PASS.
 
 ## Gotchas
 
@@ -208,11 +208,11 @@ The controller's log shows the backend lookup failing. Fix: re-apply
   controller first: `kubectl -n ingress-nginx get pods`.
 - **`ingressClassName` matters.** An Ingress with no class, or
   the wrong class, is ignored by the controller. `kubectl get
-  ingress` shows the class in the CLASS column — an empty CLASS
+  ingress` shows the class in the CLASS column; an empty CLASS
   means no controller claimed it.
 - **`/etc/hosts` is per-machine.** `app.local` resolves on your
   laptop because you added it there. A pod in the cluster does
-  not know that name — inside the cluster, use the Service DNS
+  not know that name: inside the cluster, use the Service DNS
   name instead.
 - **A Service's ClusterIP is only reachable inside the cluster.**
   Curling it from your laptop fails. That is why Lab 01 used

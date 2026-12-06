@@ -1,1 +1,1 @@
-CrashLoopBackOff — free, and not for sale. Pages live in `docs/wiki/`; edits in the wiki editor are overwritten on the next push.
+CrashLoopBackOff is free and not for sale. Apache License 2.0. Part of the [Cloud Ops Series](https://ryanthomashuff.com/learning-labs/cloud-ops/). These pages come from `docs/wiki/` in the repo; see [Maintaining This Wiki](Maintaining-This-Wiki).

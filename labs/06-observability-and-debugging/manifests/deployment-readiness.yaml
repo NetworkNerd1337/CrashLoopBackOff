@@ -1,10 +1,10 @@
 # A Deployment whose readiness probe points at a path that does
-# not exist — used in Lab 06 to show the difference between
+# not exist: used in Lab 06 to show the difference between
 # readiness and liveness.
 #
 # The liveness probe (/health) passes, so the container is never
 # restarted. The readiness probe (/healthz) always fails, so the
-# pod is Running but never Ready — and the Service sends it no
+# pod is Running but never Ready, and the Service sends it no
 # traffic. A pod can be alive and still be useless, and this is
 # what that looks like. Compare with Lab 02's bad-liveness fault,
 # where the same mistake on the liveness probe restarts the pod

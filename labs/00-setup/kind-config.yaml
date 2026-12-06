@@ -1,6 +1,6 @@
 # kind cluster for the CrashLoopBackOff labs.
 #
-# One control-plane node and two workers, Kubernetes v1.37.0 — the
+# One control-plane node and two workers, Kubernetes v1.37.0; the
 # node image is pinned by digest, as the kind release notes
 # require, so the cluster you build today is the cluster the labs
 # were written against.

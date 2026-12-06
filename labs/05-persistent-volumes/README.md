@@ -1,22 +1,22 @@
-# Lab 05 — Persistent Volumes
+# Lab 05: Persistent Volumes
 
-Give the app memory that outlives its pods — and learn the three
+Give the app memory that outlives its pods, and learn the three
 ways a volume claim can fail.
 
 > **Purpose:** a pod's filesystem dies with the pod. Anything the
 > app writes to its own container is gone when the container is
-> replaced — including the visit counter. A PersistentVolumeClaim
+> replaced: including the visit counter. A PersistentVolumeClaim
 > is how data survives. This lab proves it, then breaks it three
 > ways.
 
 | Time | Level | You need first |
 | --- | --- | --- |
-| About 45 minutes | Novice | Lab 04 — the app is healthy and reachable |
+| About 45 minutes | Novice | Lab 04: the app is healthy and reachable |
 
 ## The storage model, in one paragraph each
 
 **A PersistentVolume (PV)** is a piece of real storage: a cloud
-disk, an NFS share, or — on kind — a directory on the node. **A
+disk, an NFS share, or, on kind, a directory on the node. **A
 PersistentVolumeClaim (PVC)** is a request for storage: "1 Gi,
 ReadWriteOnce, class standard." **A StorageClass** names the
 provisioner that creates volumes on demand. When you create a
@@ -27,7 +27,7 @@ kind ships one StorageClass, `standard`, backed by the
 local-path provisioner (`rancher.io/local-path`). It creates a
 directory on the node for each volume. It supports
 **ReadWriteOnce only**: one node can mount the volume at a time.
-It deletes the volume — and the data — when the claim is deleted
+It deletes the volume: and the data; when the claim is deleted
 (reclaim policy `Delete`). Those three facts explain all three
 faults in this lab.
 
@@ -44,7 +44,7 @@ kubectl -n demo rollout status deployment/crashloop-app
 ```
 
 Expect the claim to be `Bound` within seconds. The Deployment
-now has one replica (not two — see fault 3 for why) and mounts
+now has one replica (not two, see fault 3 for why) and mounts
 the claim at `/data`, where the app keeps its visit counter.
 
 Check the binding:
@@ -84,7 +84,7 @@ curl http://localhost:8080/visits
 
 The count continues from where it left off (4), because the new
 pod mounted the same volume. Without the PVC, the counter would
-have restarted at 1 — the container's filesystem died with the
+have restarted at 1: the container's filesystem died with the
 old pod.
 
 ### 3. Prove the data survives a Deployment restart
@@ -98,7 +98,7 @@ curl http://localhost:8080/visits
 Still counting. The volume is independent of the pod that mounts
 it.
 
-### 4. Fault 1 — the StorageClass does not exist
+### 4. Fault 1; the StorageClass does not exist
 
 First delete the working claim (the Deployment must go first, or
 it will hold the claim):
@@ -109,7 +109,7 @@ kubectl -n demo delete pvc app-data
 ```
 
 Note: deleting the PVC deleted the volume and the visit counter
-with it (reclaim policy `Delete`). The counter is gone — that is
+with it (reclaim policy `Delete`). The counter is gone; that is
 the price of deleting a claim, and it is worth seeing once.
 
 ```bash
@@ -133,7 +133,7 @@ kubectl -n demo delete pvc app-data
 kubectl apply -f manifests/pvc.yaml manifests/deployment.yaml
 ```
 
-### 5. Fault 2 — the access mode the provisioner cannot provide
+### 5. Fault 2; the access mode the provisioner cannot provide
 
 ```bash
 kubectl -n demo delete deployment crashloop-app
@@ -142,8 +142,8 @@ kubectl apply -f broken/rwx.yaml
 kubectl -n demo get pvc
 ```
 
-Status: `Pending`, forever. The claim asks for ReadWriteMany —
-many nodes mounting the same volume at once — and the local-path
+Status: `Pending`, forever. The claim asks for ReadWriteMany,
+many nodes mounting the same volume at once, and the local-path
 provisioner only does ReadWriteOnce. The class is right, the size
 is right, and the claim still never binds, because the provisioner
 cannot provide what was asked for.
@@ -155,7 +155,7 @@ kubectl -n demo describe pvc app-data
 The Events say the provisioner cannot satisfy the access mode.
 Fix: delete the bad claim and re-apply the good manifests.
 
-### 6. Fault 3 — two replicas sharing a ReadWriteOnce volume
+### 6. Fault 3, two replicas sharing a ReadWriteOnce volume
 
 ```bash
 kubectl apply -f manifests/pvc.yaml
@@ -172,7 +172,7 @@ the pending pod:
 kubectl -n demo describe pod <pending-pod-name>
 ```
 
-The Events say: `FailedAttachVolume` (or `FailedMount`) — the
+The Events say: `FailedAttachVolume` (or `FailedMount`); the
 volume is already attached elsewhere. This is why the healthy
 Deployment in this lab has one replica. The real fixes are: one
 replica, a separate claim per replica (a StatefulSet's
@@ -189,11 +189,11 @@ kubectl -n demo get pods
 
 ## Expected output
 
-- `kubectl -n demo get pvc` — `app-data`, `Bound`, 1Gi.
-- `kubectl -n demo get pv` — one PV, `Bound`, provisioner
+- `kubectl -n demo get pvc`: `app-data`, `Bound`, 1Gi.
+- `kubectl -n demo get pv`: one PV, `Bound`, provisioner
   `rancher.io/local-path`.
 - The visit counter survives a pod delete and a rollout restart.
-- `bash ../../tools/check-app.sh` — all four checks PASS.
+- `bash ../../tools/check-app.sh`: all four checks PASS.
 
 ## Check your work
 
@@ -212,17 +212,17 @@ kubectl -n demo get pods
 ## Gotchas
 
 - **Deleting a PVC deletes its data on kind.** Reclaim policy
-  `Delete` means the volume — the directory on the node — is
+  `Delete` means the volume: the directory on the node, is
   removed when the claim goes. In production, `Retain` exists
   precisely so a deleted claim does not destroy data by accident.
 - **A claim in Pending blocks the pod that needs it.** The pod
-  stays `Pending` with no container at all — there is nothing to
+  stays `Pending` with no container at all; there is nothing to
   `kubectl logs`. `describe pvc` is the diagnostic, not
   `describe pod`.
 - **`WaitForFirstConsumer` means the volume is created late.**
   kind's `standard` class waits until a pod actually mounts the
   claim before provisioning. A claim with no pod stays Pending
-  even when everything is correct — it binds when the pod
+  even when everything is correct; it binds when the pod
   arrives, not before. Do not "fix" a Pending claim that has no
   pod yet.
 - **A volume is not a backup.** It survives a pod restart. It

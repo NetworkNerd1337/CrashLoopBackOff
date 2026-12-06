@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# check-app.sh — is the demo app actually working, end to end?
+# check-app.sh, is the demo app actually working, end to end?
 #
 # Port-forwards the Service to localhost:8080 and curls the four
 # endpoints that matter: / (the app), /health (liveness),
@@ -10,7 +10,7 @@
 # Defaults: namespace demo, service crashloop-app.
 #
 # This is the script the capstone's verify.sh calls. It needs a
-# running cluster and a deployed app — it cannot run without them,
+# running cluster and a deployed app; it cannot run without them,
 # so CI does not run it. It is a lab tool, not a test.
 
 set -u

@@ -8,7 +8,7 @@ How this wiki is built, and how to change it.
 
 ## How it works
 
-The pages live in the repository under `docs/wiki/`, and a workflow (`.github/workflows/wiki.yml`) publishes them to the GitHub wiki on every push to `main`. The wiki is a mirror — never edit pages in the wiki editor, because the next push overwrites them.
+The pages live in the repository under `docs/wiki/`, and a workflow (`.github/workflows/wiki.yml`) publishes them to the GitHub wiki on every push to `main`. the wiki is a mirror; never edit pages in the wiki editor, because the next push overwrites them.
 
 To change a page, edit the file in `docs/wiki/` and open a pull request. When it merges, the workflow syncs the change.
 
@@ -20,9 +20,9 @@ The wiki's git repository does not exist until the first page is created in the 
 
 - Every content page starts with a one-line purpose and a Time | Level | You need first table.
 - Every lab page ends with a **Next:** link, forming one chain: Home → Reference Cluster → Lab 00 → … → Lab 06 → Capstone → Roadmap → Maintaining This Wiki → Home.
-- Lab pages teach purpose, concepts, checkpoints, and gotchas, and link to the full lab README — they do not duplicate the full steps.
+- Lab pages teach purpose, concepts, checkpoints, and gotchas, and link to the full lab README; they do not duplicate the full steps.
 - The theme is the terminal palette (charcoal #1A1A1A, terminal green #4ADE80, bronze/amber #C9A86A, blue #38BDF8), expressed through Mermaid classDefs and shields.io badges. GitHub wikis have no custom CSS.
-- No placeholders, no filler text, no attribution to any AI tool.
+- No placeholders, no filler text.
 
 ## The sidebar and footer
 

@@ -1,10 +1,10 @@
-# BROKEN — the ConfigMap is mounted in the wrong place.
+# BROKEN: the ConfigMap is mounted in the wrong place.
 #
 # Everything here is valid and the pods start and serve traffic.
 # But the ConfigMap is mounted at /etc/app-config while the app
 # reads its greeting from /config/APP_GREETING (CONFIG_FILE), so
 # the file is never found and the app falls back to the environment
-# variable. The app still works — it just says the wrong greeting,
+# variable. The app still works; it just says the wrong greeting,
 # and /info reports greeting_source "environment" instead of
 # "configmap". This is the sneakiest kind of config fault: nothing
 # errors, the behaviour is just wrong. The only way to catch it is

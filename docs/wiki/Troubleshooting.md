@@ -1,10 +1,10 @@
 # Troubleshooting
 
-Real failure modes from the labs and from VERIFICATION.md. If your problem is not here, open an issue — that is how this page grows.
+Failure modes people actually hit in these labs: the symptom, the likely cause, and what to try. If yours isn't here, open an issue; that's how this page grows.
 
 | Time | Level | You need first |
 | --- | --- | --- |
-| — | — | — |
+| none | none | none |
 
 ## A node stays NotReady after cluster creation
 
@@ -26,7 +26,7 @@ Real failure modes from the labs and from VERIFICATION.md. If your problem is no
 
 **Symptom:** the pod never leaves `ContainerCreating`.
 
-**Cause:** usually the image pull or a volume mount. Read the Events section of `kubectl describe pod` — it names the blocker.
+**Cause:** usually the image pull or a volume mount. Read the Events section of `kubectl describe pod`; it names the blocker.
 
 **Fix:** follow what the event says. Image problems are the previous entry; volume problems are Lab 05.
 
@@ -34,7 +34,7 @@ Real failure modes from the labs and from VERIFICATION.md. If your problem is no
 
 **Symptom:** pods in `CrashLoopBackOff`, restarts climbing.
 
-**Cause:** unknown until you look — four different faults in Lab 02 share this status.
+**Cause:** unknown until you look, four different faults in Lab 02 share this status.
 
 **Fix:** run the diagnostic loop in order: `kubectl describe pod` (Events and Last State, exit code), then `kubectl logs <pod> --previous` (the dead container's log). The exit code narrows it: 1 is a generic failure, 127 is "command not found", 137 is OOMKilled.
 
@@ -58,7 +58,7 @@ Real failure modes from the labs and from VERIFICATION.md. If your problem is no
 
 **Symptom:** `kubectl get pvc` shows `Pending` and never binds.
 
-**Cause:** one of three things. The StorageClass does not exist; the access mode cannot be provided (ReadWriteMany on kind); or the class uses `WaitForFirstConsumer` and no pod has mounted the claim yet — in which case it binds when the pod arrives, and nothing is wrong.
+**Cause:** one of three things. The StorageClass does not exist; the access mode cannot be provided (ReadWriteMany on kind); or the class uses `WaitForFirstConsumer` and no pod has mounted the claim yet, in which case it binds when the pod arrives, and nothing is wrong.
 
 **Fix:** `kubectl describe pvc app-data` and read the Events. It names the problem. If the Events say nothing and no pod uses the claim, create the pod first.
 
@@ -74,9 +74,9 @@ Real failure modes from the labs and from VERIFICATION.md. If your problem is no
 
 **Symptom:** running the dry-run from an old version of these docs (or from memory) errors with `failed to download openapi` or `unable to recognize`.
 
-**Cause:** `kubectl apply` fetches the server's API group list and OpenAPI schema even for a client-side dry run. Without a reachable API server it cannot work — this is a kubectl behaviour, not a problem with the manifests.
+**Cause:** `kubectl apply` fetches the server's API group list and OpenAPI schema even for a client-side dry run. Without a reachable API server it cannot work; this is a kubectl behaviour, not a problem with the manifests.
 
-**Fix:** do not use kubectl dry-run without a cluster. Manifest validation in this repo is kubeconform (see VERIFICATION.md and the CI workflow), which validates against the published Kubernetes 1.37 schemas and needs no cluster.
+**Fix:** do not use kubectl dry-run without a cluster. Manifest validation in this repo is kubeconform (see the CI workflow), which validates against the published Kubernetes 1.37 schemas and needs no cluster.
 
 ## The visit counter resets
 
@@ -84,7 +84,7 @@ Real failure modes from the labs and from VERIFICATION.md. If your problem is no
 
 **Cause:** the counter lives in the volume, and the volume lives only as long as the claim. Deleting the PVC deletes the volume and the data (reclaim policy `Delete`).
 
-**Fix:** none — the data is gone. That is the lesson of Lab 05, not a bug. In the capstone it is intentional, and the incident report should say so.
+**Fix:** none: the data is gone. That is the lesson of Lab 05, not a bug. In the capstone it is intentional, and the incident report should say so.
 
 ## `kind create cluster` fails halfway
 
@@ -92,6 +92,6 @@ Real failure modes from the labs and from VERIFICATION.md. If your problem is no
 
 **Cause:** usually a network interruption while pulling the ~1 GB node image, or Docker running out of disk.
 
-**Fix:** `kind delete cluster --name crashloop` and try again. A half-created cluster is not worth debugging. Check free disk first (`df -h` — the labs want 20 GB free).
+**Fix:** `kind delete cluster --name crashloop` and try again. A half-created cluster is not worth debugging. Check free disk first (`df -h`; the labs want 20 GB free).
 
 **Next:** [Roadmap](Roadmap)

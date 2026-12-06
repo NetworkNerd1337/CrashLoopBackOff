@@ -1,4 +1,4 @@
-# crashloop-app — the demo app for the CrashLoopBackOff labs.
+# crashloop-app: the demo app for the CrashLoopBackOff labs.
 # Python 3.12, Flask, gunicorn. Runs as a non-root user.
 FROM python:3.12-slim
 

@@ -1,19 +1,19 @@
-# Lab 06 — Observability and Debugging
+# Lab 06: Observability and Debugging
 
-See inside the cluster: logs, events, resource usage, and the difference between "alive" and "ready" — plus a playbook for the day something breaks and you do not know why.
+See inside the cluster: logs, events, resource usage, and the difference between "alive" and "ready", plus a playbook for the day something breaks and you do not know why.
 
 | Time | Level | You need first |
 | --- | --- | --- |
-| About 1 hour | Novice | Lab 05 — the app is healthy, data is persistent |
+| About 1 hour | Novice | Lab 05: the app is healthy, data is persistent |
 
 ## Purpose
 
-Labs 02–05 each broke one thing and told you what it was. Real incidents do not come labelled. This lab is the toolkit for the unlabelled ones: what each signal means, where it lives, and the order to check them in.
+Labs 02 to 05 each broke one thing and told you what it was. Real incidents do not come labelled. This lab is the toolkit for the unlabelled ones: what each signal means, where it lives, and the order to check them in.
 
 ## Concepts
 
-- **The signals:** pod status (`get pods`), pod detail (`describe` — Events and Last State), app output (`logs`), the dead container's output (`logs --previous`), namespace history (`get events`), resource usage (`kubectl top`, needs metrics-server), and looking inside (`kubectl exec`).
-- **Readiness vs liveness:** a liveness failure means "dead" — Kubernetes restarts the container. A readiness failure means "not ready" — Kubernetes removes the pod from the Service and leaves it running. The same wrong probe path produces opposite symptoms, and the readiness failure is the quieter one: no restarts, no crashes, just `0/1` in the READY column and empty Endpoints.
+- **The signals:** pod status (`get pods`), pod detail (`describe`, which shows Events and Last State), app output (`logs`), the dead container's output (`logs --previous`), namespace history (`get events`), resource usage (`kubectl top`, needs metrics-server), and looking inside (`kubectl exec`).
+- **Readiness vs liveness:** a liveness failure means "dead", Kubernetes restarts the container. A readiness failure means "not ready", Kubernetes removes the pod from the Service and leaves it running. The same wrong probe path produces opposite symptoms, and the readiness failure is the quieter one: no restarts, no crashes, just `0/1` in the READY column and empty Endpoints.
 - **metrics-server** (v0.9.1) provides `kubectl top`. On kind it needs the `--kubelet-insecure-tls` flag, because it cannot verify the kubelet's self-signed certificates.
 - **The debugging playbook, in order:** get pods → describe pod → logs --previous → get events → check the wiring (Endpoints, selectors, Ingress backend, PVC, ConfigMap keys) → top pod → exec into the pod. Each step rules something out; do not skip steps.
 

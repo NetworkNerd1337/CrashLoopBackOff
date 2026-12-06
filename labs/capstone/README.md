@@ -1,23 +1,23 @@
-# Capstone — The Friday Incident
+# Capstone: The Friday Incident
 
 Everything at once: the demo app is broken in four ways, nobody
 tells you what they are, and the fix is due before the demo. Use
-everything from Labs 00–06.
+everything from Labs 00 to 06.
 
 > **Purpose:** the labs so far broke one thing at a time and told
 > you what it was. Real incidents do not. This capstone is a
 > realistic one: four faults, layered so each hides the next, and
-> a report to write when it is over — because fixing it is only
+> a report to write when it is over, because fixing it is only
 > half the job.
 
 | Time | Level | You need first |
 | --- | --- | --- |
-| About 2 hours | Intermediate | Labs 00–06 — all of them |
+| About 2 hours | Intermediate | Labs 00 to 06; all of them |
 
 ## The situation
 
-It is Friday afternoon. Someone — a teammate, a bad merge, a
-Friday deploy, the story does not matter — applied a set of
+It is Friday afternoon. Someone (a teammate, a bad merge, a
+Friday deploy, the story does not matter) applied a set of
 manifests to the cluster, and the demo app is down. The manifests
 are in `broken/`. Your job:
 
@@ -55,7 +55,7 @@ four.
 
 ### 2. Diagnose, in order
 
-Work from the bottom up — the order that unhides each fault:
+Work from the bottom up; the order that unhides each fault:
 
 1. **Can a pod start at all?** `kubectl get pods` and
    `kubectl describe pod`. One fault stops pods from starting.
@@ -75,12 +75,12 @@ Work from the bottom up — the order that unhides each fault:
 
 For each fault, write down: what you observed, which command
 showed it, and what the output said. That is the incident
-report's evidence — collect it as you go, not afterwards.
+report's evidence: collect it as you go, not afterwards.
 
 ### 3. Fix, one at a time
 
 Fix a fault, prove the fix, then move on. The fixes are all
-manifest edits — change the wrong value to the right one, apply
+manifest edits: change the wrong value to the right one, apply
 it, and check:
 
 - A pod that could not start now starts (`kubectl get pods`).
@@ -92,7 +92,7 @@ it, and check:
 
 The correct values are all in the earlier labs: the image tag
 from Lab 01, the StorageClass from Lab 05, the selector from Lab
-01, the backend Service from Lab 04. Do not guess them — go and
+01, the backend Service from Lab 04. Do not guess them, go and
 look.
 
 ### 4. Verify end to end
@@ -104,13 +104,13 @@ bash verify.sh
 Six checks: replicas ready, Service endpoints, PVC Bound,
 Ingress address, the app through the Ingress, and the visit
 counter still counting. All six must PASS. If any fails,
-something is still broken — go back to step 2.
+something is still broken: go back to step 2.
 
 ### 5. Write the incident report
 
 Fill in `templates/incident-report.md`: what happened, the
 timeline, the four root causes, how each fault was found, the
-fixes, and — the most useful section — what would have caught
+fixes, and (the most useful section) what would have caught
 each fault earlier. A check in CI, a review step, a validation
 command: one per fault if you can.
 
@@ -120,9 +120,9 @@ just the prerequisite.
 
 ## Expected output
 
-- `bash verify.sh` — all six checks PASS.
-- `curl http://app.local/` — the app JSON.
-- `curl http://app.local/visits` — a counter that keeps counting.
+- `bash verify.sh`: all six checks PASS.
+- `curl http://app.local/`: the app JSON.
+- `curl http://app.local/visits`: a counter that keeps counting.
 - A completed incident report with four root causes and four
   "would have caught it earlier" items.
 
@@ -132,10 +132,10 @@ just the prerequisite.
       without looking at `broken/`.
 - [ ] You fixed them in an order that makes sense, and you can
       say why that order.
-- [ ] `bash verify.sh` — all six checks PASS.
+- [ ] `bash verify.sh`: all six checks PASS.
 - [ ] The incident report is complete: timeline, four root
       causes, how each was found, fixes, and prevention.
-- [ ] The app is healthy: `bash ../../tools/check-app.sh` — all
+- [ ] The app is healthy: `bash ../../tools/check-app.sh`; all
       four checks PASS.
 
 ## Gotchas
@@ -143,10 +143,10 @@ just the prerequisite.
 - **The faults hide each other.** The storage fault is invisible
   until the image fault is fixed; the Ingress fault is invisible
   until the Service fault is fixed. That layering is deliberate
-  — it is how real incidents behave.
+  it is how real incidents behave.
 - **Do not fix everything at once and then check.** If you
   change four files and the app works, you do not know which
-  change fixed what — and your incident report will be guesswork.
+  change fixed what: and your incident report will be guesswork.
   One fix, one proof, then the next.
 - **The visit counter resets in this capstone.** Step 1 deletes
   the PVC, which deletes the volume and the counter (reclaim

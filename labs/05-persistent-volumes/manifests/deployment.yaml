@@ -1,6 +1,6 @@
 # crashloop-app with its data directory on persistent storage.
 #
-# One replica only — the claim is ReadWriteOnce, and a second pod
+# One replica only: the claim is ReadWriteOnce, and a second pod
 # could not mount the same volume. The visit counter in /data
 # survives a pod restart now: delete the pod, the Deployment makes
 # a new one, and the count picks up where it left off.

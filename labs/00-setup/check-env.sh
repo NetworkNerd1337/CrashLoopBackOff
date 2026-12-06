@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# check-env.sh — verify the machine before Lab 00 starts.
+# check-env.sh, verify the machine before Lab 00 starts.
 #
 # Ten checks. All ten must PASS before you create the cluster.
 # Run it from this directory:  bash check-env.sh
 #
 # It checks the tools, not the cluster: if the cluster already
-# exists, it still passes — the cluster checks live in Lab 00.
+# exists, it still passes; the cluster checks live in Lab 00.
 
 set -u
 
@@ -90,4 +90,4 @@ if [ "$FAIL" -gt 0 ]; then
   echo "Fix the failures above, then run this script again."
   exit 1
 fi
-echo "All checks passed — you can create the cluster."
+echo "All checks passed: you can create the cluster."

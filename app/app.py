@@ -1,34 +1,34 @@
-"""crashloop-app — the demo app for the CrashLoopBackOff labs.
+"""crashloop-app: the demo app for the CrashLoopBackOff labs.
 
 A tiny Flask service with just enough surface area to break in
 interesting ways:
 
-- ``/``         — greeting, pod name, version, visit count.
-- ``/health``   — liveness: always 200 while the process is alive.
-- ``/ready``    — readiness: 200 only when the data directory is
+- ``/``: greeting, pod name, version, visit count.
+- ``/health``: liveness: always 200 while the process is alive.
+- ``/ready``: readiness: 200 only when the data directory is
                   writable, 503 otherwise.
-- ``/visits``   — increments a counter stored in the data directory,
+- ``/visits``: increments a counter stored in the data directory,
                   so persistence (or its absence) is visible.
-- ``/info``     — what the app can see: greeting source, data
+- ``/info``: what the app can see: greeting source, data
                   directory, whether the API key is set (never the
                   value itself).
-- ``/eat?mb=N`` — allocates N MB and holds it, for memory-pressure
+- ``/eat?mb=N``: allocates N MB and holds it, for memory-pressure
                   experiments. Never call this against a machine you
                   care about.
 
-Configuration comes from the environment, on purpose — the labs
+Configuration comes from the environment, on purpose; the labs
 break the app by breaking its configuration:
 
-- ``APP_GREETING`` (required) — the greeting shown on ``/``.
+- ``APP_GREETING`` (required): the greeting shown on ``/``.
   Missing it crashes the app at startup. That is Lab 02.
-- ``APP_VERSION`` (default ``1.0.0``) — shown on ``/`` and ``/info``.
-- ``DATA_DIR`` (default ``/data``) — where the visit counter lives.
-- ``ALLOCATE_MB`` (default ``0``) — megabytes to allocate at
+- ``APP_VERSION`` (default ``1.0.0``), shown on ``/`` and ``/info``.
+- ``DATA_DIR`` (default ``/data``), where the visit counter lives.
+- ``ALLOCATE_MB`` (default ``0``), megabytes to allocate at
   startup. Set it above the pod's memory limit and the kernel
   OOM-killer ends the container. That is also Lab 02.
-- ``API_KEY`` (optional) — a secret, wired in Lab 03. ``/info``
+- ``API_KEY`` (optional): a secret, wired in Lab 03. ``/info``
   reports only whether it is set, never its value.
-- ``CONFIG_FILE`` (default ``/config/greeting.txt``) — if this file
+- ``CONFIG_FILE`` (default ``/config/greeting.txt``); if this file
   exists, its contents override ``APP_GREETING``. Lab 03 mounts a
   ConfigMap here.
 """

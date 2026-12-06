@@ -1,8 +1,8 @@
-# BROKEN — fault 2 of 5: the container's command exits immediately.
+# BROKEN: fault 2 of 5: the container's command exits immediately.
 #
 # `command:` replaces the image's own entrypoint. This one prints a
 # line and exits with code 1, so the kubelet restarts it, it exits
-# again, and the restart delay grows — CrashLoopBackOff. The app
+# again, and the restart delay grows. CrashLoopBackOff. The app
 # itself is fine; it never gets to run. Expect exit code 1 in
 # `kubectl describe pod` and `kubectl logs --previous`.
 # Fix: remove the `command:` block entirely (see fixed/deployment.yaml).

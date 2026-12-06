@@ -1,11 +1,11 @@
 # Route the outside world to the app.
 #
-# - ingressClassName: nginx — this is the controller installed in
+# - ingressClassName: nginx: this is the controller installed in
 #   Lab 00 (ingress-nginx, kind provider). Without the class, no
 #   controller claims the Ingress and nothing happens.
-# - host: app.local — add `127.0.0.1 app.local` to /etc/hosts, then
+# - host: app.local, add `127.0.0.1 app.local` to /etc/hosts, then
 #   http://app.local/ reaches the app through the controller.
-# - path / with pathType Prefix — every path goes to the app.
+# - path / with pathType Prefix; every path goes to the app.
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:

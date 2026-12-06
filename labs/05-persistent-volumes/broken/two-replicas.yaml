@@ -1,9 +1,9 @@
-# BROKEN — two replicas sharing a ReadWriteOnce volume.
+# BROKEN: two replicas sharing a ReadWriteOnce volume.
 #
 # The first pod mounts the volume and runs. The second pod cannot:
 # a ReadWriteOnce volume can only be mounted by one node at a time,
 # and the scheduler cannot place the second pod on the same node
-# with the volume already attached — or, if it does land on the
+# with the volume already attached, or, if it does land on the
 # same node, the attach fails. Either way the second pod stays
 # Pending with a FailedAttachVolume / FailedMount event. The
 # Deployment looks half-healthy forever.

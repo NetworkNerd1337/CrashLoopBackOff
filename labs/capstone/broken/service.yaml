@@ -1,8 +1,8 @@
-# CAPSTONE — fault 2 of 4: the Service selector matches no pods.
+# CAPSTONE: fault 2 of 4: the Service selector matches no pods.
 #
 # The pods (once they run) are labelled app: crashloop-app. This
 # Service looks for app: crashloop-web, so it has no endpoints and
-# no traffic reaches the app — even after the image fault is fixed.
+# no traffic reaches the app, even after the image fault is fixed.
 apiVersion: v1
 kind: Service
 metadata:

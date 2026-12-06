@@ -1,9 +1,9 @@
 # A claim for 1 Gi of persistent storage.
 #
-# - storageClassName: standard — the default class kind ships,
+# - storageClassName: standard: the default class kind ships,
 #   backed by the local-path provisioner (rancher.io/local-path).
 #   It creates a directory on the node for the volume.
-# - ReadWriteOnce — only one node (and in practice one pod) can
+# - ReadWriteOnce: only one node (and in practice one pod) can
 #   mount it at a time. That matters in Lab 05's third fault.
 # - No storageClassName would work too (standard is the default),
 #   but naming it makes the wiring visible.

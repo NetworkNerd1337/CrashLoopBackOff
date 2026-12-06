@@ -1,4 +1,4 @@
-# The Service in front of the app (same as Lab 01 — included here
+# The Service in front of the app (same as Lab 01: included here
 # so this lab is self-contained).
 apiVersion: v1
 kind: Service

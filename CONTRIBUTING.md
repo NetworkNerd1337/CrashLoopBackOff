@@ -1,7 +1,7 @@
 # Contributing to CrashLoopBackOff
 
 Found a mistake, a command that failed, or a confusing explanation?
-Open an issue — that is how the labs get better.
+Open an issue: that is how the labs get better.
 
 ## Issues
 
@@ -23,8 +23,7 @@ Open an issue — that is how the labs get better.
 - Every Kubernetes manifest must be valid YAML with correct
   `apiVersion` and `kind` for Kubernetes v1.37. Run the repo's CI
   checks locally before opening the pull request (see below).
-- Do not add placeholders, unfinished markers, or filler text. Do not add
-  attribution to any AI tool in any file or commit message.
+- No placeholders, unfinished markers, or filler text.
 
 ## Checks to run before a pull request
 
@@ -35,8 +34,8 @@ pip install -r requirements.txt
 python3 -m pytest app/tests -v
 ```
 
-And the manifest validation (needs kubeconform — see
-VERIFICATION.md for how it is installed):
+And the manifest validation (needs kubeconform; the install step is in
+`.github/workflows/ci.yml`):
 
 ```bash
 find labs -name '*.yaml' -not -path 'labs/00-setup/*' -print0 \
@@ -44,7 +43,7 @@ find labs -name '*.yaml' -not -path 'labs/00-setup/*' -print0 \
 ```
 
 kubeconform is the schema validator, deliberately: `kubectl
-apply --dry-run=client` cannot run without a cluster at all — it
+apply --dry-run=client` cannot run without a cluster at all; it
 fetches the server's API group list and OpenAPI schema even for a
 client-side dry run. kubeconform validates against the published
 Kubernetes 1.37 JSON schemas instead, so it needs no cluster and
@@ -57,5 +56,5 @@ full set on every push and pull request.
 
 Never paste credentials, tokens, private keys, account names, real
 public IP addresses, or real hostnames into an issue or a pull
-request. The labs use only local, fictional machines — keep it that
+request. The labs use only local, fictional machines, keep it that
 way.

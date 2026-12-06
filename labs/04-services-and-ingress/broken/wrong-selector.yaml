@@ -1,10 +1,10 @@
-# BROKEN — the Service selector matches no pods.
+# BROKEN: the Service selector matches no pods.
 #
 # The pods are labelled app: crashloop-app, but this Service looks
 # for app: crashloop-web. The Service exists, the pods exist, and
 # nothing connects them: `kubectl get endpoints` is empty, and
 # curling the Service IP hangs or is refused. The pods are healthy
-# — the wiring is wrong. This is the single most common Service
+#: the wiring is wrong. This is the single most common Service
 # fault in real clusters.
 # Fix: change the selector to app: crashloop-app.
 apiVersion: v1

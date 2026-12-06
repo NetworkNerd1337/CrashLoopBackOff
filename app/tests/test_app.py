@@ -1,7 +1,7 @@
 """Tests for crashloop-app. Run with: pytest app/tests -v
 
 These tests run the Flask app in-process with a temporary data
-directory — no Docker, no cluster, no network. They prove the app
+directory: no Docker, no cluster, no network. They prove the app
 itself is sound, so when a lab breaks, you know the break is in the
 Kubernetes configuration, not the code.
 """
@@ -105,7 +105,7 @@ def test_eat_rejects_bad_input(client):
 
 
 def test_missing_greeting_crashes_at_startup(tmp_path, monkeypatch):
-    # The app must fail hard when APP_GREETING is absent — this is
+    # The app must fail hard when APP_GREETING is absent; this is
     # the behaviour Lab 02 relies on. No greeting, no app.
     monkeypatch.delenv("APP_GREETING", raising=False)
     monkeypatch.setenv("DATA_DIR", str(tmp_path))

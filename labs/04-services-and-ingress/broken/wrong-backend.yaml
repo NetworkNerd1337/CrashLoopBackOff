@@ -1,4 +1,4 @@
-# BROKEN — the Ingress points at a Service that does not exist.
+# BROKEN: the Ingress points at a Service that does not exist.
 #
 # The Ingress itself applies cleanly and the controller accepts it.
 # But its backend names a Service called crashloop-web, and there

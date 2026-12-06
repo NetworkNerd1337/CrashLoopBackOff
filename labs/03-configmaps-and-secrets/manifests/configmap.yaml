@@ -1,6 +1,6 @@
 # Configuration for the app, as data instead of code. The keys
 # become environment variables (via envFrom) AND files under
-# /config (via the volume mount) — one source, two ways to read it.
+# /config (via the volume mount); one source, two ways to read it.
 # Change the greeting here, re-apply, restart the pods, and the
 # app says something different without rebuilding the image.
 apiVersion: v1

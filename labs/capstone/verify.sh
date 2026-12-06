@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# verify.sh — the capstone's final check. Run it from this directory:
+# verify.sh, the capstone's final check. Run it from this directory:
 #   bash verify.sh
 #
 # It checks the whole stack, in the order a user would notice it:
 # the pods are Running and Ready, the Service has endpoints, the
 # PVC is Bound, the Ingress has an address, the app answers through
 # the Ingress, and the visit counter still counts. All six must
-# PASS. If any fails, go back to the incident — something is still
+# PASS. If any fails, go back to the incident, something is still
 # broken.
 set -u
 
@@ -68,7 +68,7 @@ else
   bad "GET http://app.local/ returns the app JSON (no Ingress address)"
 fi
 
-# 6. The visit counter still counts — data survived the incident.
+# 6. The visit counter still counts, data survived the incident.
 if [ -n "$INGRESS_ADDR" ]; then
   VISITS=$(curl -fsS -H "Host: app.local" "http://$INGRESS_ADDR/visits" 2>/dev/null | grep -o '"visits": *[0-9]*' | grep -o '[0-9]*' || true)
   if [ -n "$VISITS" ]; then
@@ -83,7 +83,7 @@ fi
 echo
 echo "$PASS passed, $FAIL failed."
 if [ "$FAIL" -gt 0 ]; then
-  echo "Something is still broken — re-read the incident report template and keep diagnosing."
+  echo "Something is still broken, re-read the incident report template and keep diagnosing."
   exit 1
 fi
-echo "All checks passed — the incident is over. Now write it up."
+echo "All checks passed: the incident is over. Now write it up."

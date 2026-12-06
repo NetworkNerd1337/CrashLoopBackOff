@@ -1,4 +1,4 @@
-# Lab 00 — Setup
+# Lab 00: Setup
 
 Install Docker, kind, and kubectl, create your first Kubernetes
 cluster, install the ingress controller, and build the demo app
@@ -18,20 +18,20 @@ image.
 One kind cluster called `crashloop`, plus two things that live
 on top of it:
 
-- **The cluster itself** — one control-plane node and two worker
+- **The cluster itself**: one control-plane node and two worker
   nodes, each a Docker container running Kubernetes v1.37.0. kind
   (Kubernetes in Docker) is the tool the Kubernetes project itself
   uses to test Kubernetes: it runs conformance-grade, upstream
   Kubernetes, not a lookalike. The cluster config is in
   `kind-config.yaml`; the node image is pinned by digest, so the
   cluster you build is the one these labs were written against.
-- **The ingress controller** — ingress-nginx, installed from its
+- **The ingress controller**: ingress-nginx, installed from its
   kind-specific manifest. It is what makes Lab 04's Ingress work:
   it watches Ingress objects and routes outside traffic to your
   Services. It listens on the control-plane node's ports 80 and
   443 (via hostPort), which the cluster config maps to your
   laptop's ports 80 and 443.
-- **The demo app image** — `crashloop-app:1.0.0`, built from
+- **The demo app image**: `crashloop-app:1.0.0`, built from
   `app/` and loaded into the kind nodes with `kind load
   docker-image`. There is no registry involved: the image lives
   only on your machine, which is why the manifests use
@@ -61,7 +61,7 @@ on top of it:
 
 kind runs its nodes as Docker containers, so Docker is the one
 hard requirement. On Linux, install Docker Engine (24 or newer).
-On macOS or Windows, install Docker Desktop and start it — kind
+On macOS or Windows, install Docker Desktop and start it, kind
 talks to the same Docker daemon either way.
 
 Prove it works:
@@ -71,7 +71,7 @@ docker run hello-world
 ```
 
 If that prints "Hello from Docker!", Docker is ready. If it
-errors, fix Docker before going on — nothing else in this repo
+errors, fix Docker before going on; nothing else in this repo
 can work without it.
 
 ### 2. Install kind v0.33.0
@@ -95,14 +95,14 @@ kind version
 ```
 
 Expect `kind v0.33.0` (plus a Go version). If you already have a
-newer kind, that is fine — but do not use an older one: the
+newer kind, that is fine, but do not use an older one: the
 cluster config in this repo uses the v1alpha4 format and the
 v1.37.0 node image, which older kind releases do not ship.
 
 ### 3. Install kubectl v1.37.3
 
 kubectl is the command-line client. It must be within one minor
-version of the cluster's API server — the cluster is v1.37, so
+version of the cluster's API server; the cluster is v1.37, so
 kubectl v1.36, v1.37, or v1.38 works. Install the pinned version
 and verify its checksum (Linux x86_64 shown):
 
@@ -120,11 +120,11 @@ kubectl version --client
 ```
 
 Expect `Client Version: v1.37.3`. (The `.sha256` file from dl.k8s.io
-contains only the bare hash, no filename — that is why the
+contains only the bare hash, no filename; that is why the
 `echo` line adds the filename back before `sha256sum --check`.)
 
 On macOS, `brew install kubectl` works too, but it installs
-whatever is current — check the version afterwards and make sure
+whatever is current: check the version afterwards and make sure
 it is within one minor of 1.37.
 
 ### 4. Check the machine
@@ -173,7 +173,7 @@ crashloop-worker2         Ready    <none>          2m    v1.37.0
 ```
 
 All three nodes must say `Ready`. If a node says `NotReady`,
-wait a minute and look again — the first boot is the slow one.
+wait a minute and look again; the first boot is the slow one.
 
 kind wrote a kubeconfig entry for the cluster (`kubectl config
 get-contexts` shows `kind-crashloop`). That file is how kubectl
@@ -203,7 +203,7 @@ also why Lab 05's faults behave the way they do.
 ### 7. Install the ingress controller
 
 ```bash
-kubectl apply -f https://raw.githubusercontent.com/kubernetes/ingress-nginx/main/deploy/static/provider/kind/deploy.yaml
+kubectl apply -f https://raw.githubusercontent.com/kubernetes/ingress-nginx/controller-v1.15.1/deploy/static/provider/kind/deploy.yaml
 ```
 
 This installs ingress-nginx controller v1.15.1 (the version in
@@ -223,7 +223,7 @@ kubectl -n ingress-nginx get pods
 ```
 
 The controller pod should be Running, 1/1 Ready. Its Service is
-type LoadBalancer with no external IP — that is expected on kind
+type LoadBalancer with no external IP; that is expected on kind
 without a cloud provider. The controller is still reachable: the
 manifest sets hostPort 80 and 443 on the controller container, so
 traffic to your laptop's port 80 reaches it through the
@@ -262,27 +262,27 @@ instead.)
 
 ## Check your work
 
-- [ ] `bash check-env.sh` — all 10 checks PASS.
-- [ ] `kubectl get nodes` — 3 nodes, all Ready, v1.37.0.
-- [ ] `kubectl get storageclass` — `standard (default)` exists.
-- [ ] `kubectl -n ingress-nginx get pods` — controller Running.
-- [ ] `docker images | grep crashloop-app` — `crashloop-app:1.0.0`
+- [ ] `bash check-env.sh`: all 10 checks PASS.
+- [ ] `kubectl get nodes`: 3 nodes, all Ready, v1.37.0.
+- [ ] `kubectl get storageclass`, `standard (default)` exists.
+- [ ] `kubectl -n ingress-nginx get pods`, controller Running.
+- [ ] `docker images | grep crashloop-app`, `crashloop-app:1.0.0`
       exists on your laptop.
-- [ ] `kubectl cluster-info` — prints the control-plane address
+- [ ] `kubectl cluster-info`: prints the control-plane address
       without errors.
 
 ## Gotchas
 
 - **The first cluster creation is slow.** The node image is about
   1 GB. If it fails halfway, run `kind delete cluster --name
-  crashloop` and try again — a half-created cluster is not worth
+  crashloop` and try again: a half-created cluster is not worth
   debugging.
 - **Docker Desktop on macOS/Windows is a VM.** Give it at least
   8 GB of memory in Docker Desktop's settings (Settings →
   Resources). The default allocation is often 2 GB, and a kind
   cluster will not fit in it.
 - **Ports 80 and 443 are privileged on Linux.** kind maps them
-  through Docker, so no extra privilege is needed — but if another
+  through Docker, so no extra privilege is needed, but if another
   process already holds one of them, the cluster still creates
   and the mapping silently fails. Check with `ss -tlnp | grep -E
   ':80 |:443 '` before creating the cluster.
@@ -296,7 +296,7 @@ instead.)
 
 ## Stopping and starting
 
-Stop the cluster when you are done for the day — three node
+Stop the cluster when you are done for the day, three node
 containers use a few GB of RAM while they run:
 
 ```bash
@@ -305,6 +305,6 @@ kind delete cluster --name crashloop   # or: bash delete-cluster.sh
 
 Deleting the cluster deletes everything in it, including the
 app and its data. That is the point of a lab cluster: it is cheap
-to recreate. Run Lab 00 steps 5–8 again and you are back where
+to recreate. Run Lab 00 steps 5 to 8 again and you are back where
 you started. (The node image stays in Docker's cache, so the
 second creation is fast.)

@@ -33,7 +33,7 @@ jobs:
           import glob, sys, yaml
           bad = []
           # The ** glob skips hidden directories, so .github needs its
-          # own pattern — otherwise the workflow files themselves are
+          # own pattern: otherwise the workflow files themselves are
           # never validated.
           patterns = ['**/*.yml', '**/*.yaml',
                       '.github/**/*.yml', '.github/**/*.yaml']
@@ -70,12 +70,12 @@ jobs:
         run: |
           # Every manifest under labs/ except the kind cluster config
           # (kind.x-k8s.io/v1alpha4 is not a Kubernetes API object,
-          # so kubeconform cannot validate it — the YAML step above
+          # so kubeconform cannot validate it; the YAML step above
           # already parses it).
           #
           # kubeconform is the schema validator here, deliberately:
           # `kubectl apply --dry-run=client` cannot run without a
-          # cluster at all — it fetches the server's API group list
+          # cluster at all: it fetches the server's API group list
           # and OpenAPI schema even for a client-side dry run, and
           # fails without a reachable API server (verified locally
           # against kubectl v1.37.3). kubeconform validates against

@@ -1,4 +1,4 @@
-# CAPSTONE — fault 4 of 4: the Ingress points at a Service that
+# CAPSTONE: fault 4 of 4: the Ingress points at a Service that
 # does not exist.
 #
 # The Ingress applies cleanly and the controller accepts it, but

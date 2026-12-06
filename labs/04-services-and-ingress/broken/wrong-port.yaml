@@ -1,9 +1,9 @@
-# BROKEN — the Service forwards to a port nothing listens on.
+# BROKEN: the Service forwards to a port nothing listens on.
 #
 # The selector is right, so the Service has endpoints. But
 # targetPort 9999 points at a port the app does not listen on (it
 # listens on 5000), so every connection is refused. The failure
-# looks like the app is down, but the app is fine — the Service is
+# looks like the app is down, but the app is fine; the Service is
 # sending traffic to the wrong port.
 # Fix: change targetPort back to 5000.
 apiVersion: v1

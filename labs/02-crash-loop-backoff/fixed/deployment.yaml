@@ -1,4 +1,4 @@
-# crashloop-app — the healthy baseline Deployment.
+# crashloop-app: the healthy baseline Deployment.
 # Two replicas, the image built in Lab 00, liveness and readiness
 # probes on the endpoints the app actually serves. Every later lab
 # starts from this file and changes one thing.
