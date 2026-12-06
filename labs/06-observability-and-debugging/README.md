@@ -1,17 +1,17 @@
-# Lab 06 — Observability and Debugging
+# Lab 06: Observability and Debugging
 
 See inside the cluster: logs, events, resource usage, and the
-difference between "alive" and "ready" — plus a playbook for the
+difference between "alive" and "ready", plus a playbook for the
 day something breaks and you do not know why.
 
-> **Purpose:** Labs 02–05 each broke one thing and told you what
+> **Purpose:** Labs 02 to 05 each broke one thing and told you what
 > it was. Real incidents do not come labelled. This lab is the
 > toolkit for the unlabelled ones: what each signal means, where
 > it lives, and the order to check them in.
 
 | Time | Level | You need first |
 | --- | --- | --- |
-| About 1 hour | Novice | Lab 05 — the app is healthy, data is persistent |
+| About 1 hour | Novice | Lab 05: the app is healthy, data is persistent |
 
 ## The signals, and where they live
 
@@ -32,25 +32,25 @@ are the debugging playbook below.
 
 ### 1. Logs: current, previous, and following
 
-Current logs — what the running container is saying now:
+Current logs: what the running container is saying now:
 
 ```bash
 kubectl -n demo logs -l app=crashloop-app --tail=20
 ```
 
 (`-l` selects by label, so you do not need a pod name. With two
-replicas it errors and asks you to pick one — add
+replicas it errors and asks you to pick one, add
 `--prefix` or pick a pod by name. That error is itself a lesson:
 a label selects a set, and `logs` wants one container.)
 
-The dead container's logs — what it said before it died:
+The dead container's logs: what it said before it died:
 
 ```bash
 kubectl -n demo logs <pod-name> --previous
 ```
 
 Right now the app is healthy, so `--previous` may say "previous
-terminated container not found". That is fine — the flag matters
+terminated container not found". That is fine; the flag matters
 in Lab 02's faults, where the current container has barely
 started and the evidence is in the dead one.
 
@@ -74,7 +74,7 @@ Events are Kubernetes' own diary: scheduling, pulling, starting,
 probe failures, OOM kills, each with a count and an age. They
 expire after about an hour, so they are for recent debugging,
 not for history. When a pod misbehaves, read its events before
-anything else — Lab 02's faults all announced themselves here
+anything else: Lab 02's faults all announced themselves here
 first.
 
 ### 3. Resource usage: install metrics-server
@@ -83,7 +83,7 @@ first.
 Install it (metrics-server v0.9.1):
 
 ```bash
-kubectl apply -f https://github.com/kubernetes-sigs/metrics-server/releases/download/v0.9.1/metrics-server-v0.9.1/components.yaml
+kubectl apply -f https://github.com/kubernetes-sigs/metrics-server/releases/download/v0.9.1/components.yaml
 ```
 
 On kind, the metrics server cannot verify the kubelet's
@@ -103,7 +103,7 @@ kubectl top pods -n demo
 kubectl top nodes
 ```
 
-Expect output like this (example — numbers differ):
+Expect output like this (example, numbers differ):
 
 ```text
 NAME                             CPU(cores)   MEMORY(bytes)
@@ -115,7 +115,7 @@ that with the Deployment's requests (100m CPU, 128Mi memory) and
 limits (500m CPU, 256Mi memory): the app uses far less than its
 request, which is normal for an idle demo. The request is what
 the scheduler reserves, not what the app uses. If usage ever
-approaches the limit, that is the warning before an OOMKill —
+approaches the limit, that is the warning before an OOMKill,
 Lab 02's fault 4, visible in advance.
 
 ### 4. Readiness vs liveness: the same mistake, a different symptom
@@ -128,10 +128,10 @@ kubectl apply -f manifests/deployment-readiness.yaml
 kubectl -n demo get pods
 ```
 
-The pods are `Running` — but `READY` says `0/1`, and the restart
+The pods are `Running`: but `READY` says `0/1`, and the restart
 count stays at 0. The liveness probe (`/health`) passes, so the
 container is never restarted. The readiness probe (`/healthz`)
-fails, so the pod is never marked Ready — and the Service sends
+fails, so the pod is never marked Ready, and the Service sends
 it no traffic:
 
 ```bash
@@ -147,7 +147,7 @@ restarted the pod in a loop. Same mistake, opposite symptom:
 | Liveness | App is "dead" | Restarts the container |
 | Readiness | App is "not ready" | Removes it from the Service, leaves it running |
 
-A readiness failure is quieter and harder to notice — the pods
+A readiness failure is quieter and harder to notice; the pods
 look fine in `get pods` unless you read the READY column. That
 is why the READY column exists.
 
@@ -168,7 +168,7 @@ simplest, and the capstone rebuilds the full stack itself.)
 kubectl -n demo exec -it <pod-name> -- sh
 ```
 
-You are now inside the container (as the `app` user — the image
+You are now inside the container (as the `app` user; the image
 runs non-root). Look around:
 
 ```sh
@@ -180,46 +180,46 @@ cat /proc/self/status | grep -i vmrss
 `env` shows the environment the ConfigMap provided. `/config`
 shows the mounted files. The memory reading is the container's
 own view of itself. Exit with Ctrl-D. `exec` is for looking, not
-for fixing — anything you change inside a container dies with
+for fixing: anything you change inside a container dies with
 the container, and the fix belongs in a manifest.
 
 ### 6. The debugging playbook
 
 When something is broken and you do not know why, run this
-order. Do not skip steps — each one rules something out.
+order. Do not skip steps; each one rules something out.
 
-1. **`kubectl get pods -n demo`** — what is the status, and how
+1. **`kubectl get pods -n demo`**: what is the status, and how
    many restarts? The status names the category of fault.
-2. **`kubectl describe pod <name>`** — read the Events and the
+2. **`kubectl describe pod <name>`**: read the Events and the
    Last State. Exit code, OOMKilled, probe failure, image pull
-   error, config error — the reason is usually here.
-3. **`kubectl logs <name> --previous`** — what did the dead
+   error, config error, the reason is usually here.
+3. **`kubectl logs <name> --previous`**: what did the dead
    container say? If there is no previous container, read the
    current logs.
-4. **`kubectl get events --sort-by=.lastTimestamp`** — what else
+4. **`kubectl get events --sort-by=.lastTimestamp`**: what else
    happened around the same time? A node problem shows up here,
    not in one pod.
-5. **Check the wiring, not the app** — Endpoints (`kubectl get
+5. **Check the wiring, not the app**: Endpoints (`kubectl get
    endpoints`), the Service selector, the Ingress backend, the
    PVC status, the ConfigMap keys. Most "the app is down" reports
    are wiring faults.
-6. **`kubectl top pod`** — is it a resource problem? Memory
+6. **`kubectl top pod`**: is it a resource problem? Memory
    climbing toward the limit means an OOMKill is coming.
-7. **`kubectl exec` into the pod** — last resort. Look at the
+7. **`kubectl exec` into the pod**: last resort. Look at the
    environment, the files, the process list. If the pod is
    healthy inside, the fault is outside it.
 
-Write the playbook down somewhere you will find it at 2 a.m. —
+Write the playbook down somewhere you will find it at 2 a.m.,
 that is when you will need it.
 
 ## Expected output
 
-- `kubectl top pods -n demo` — CPU and memory for the app pods.
-- `kubectl top nodes` — CPU and memory for the three nodes.
+- `kubectl top pods -n demo`: CPU and memory for the app pods.
+- `kubectl top nodes`: CPU and memory for the three nodes.
 - The readiness-fault Deployment shows `0/1 Running` with 0
   restarts and empty Endpoints; the healthy Deployment shows
   `1/1` with endpoints present.
-- `bash ../../tools/check-app.sh` — all four checks PASS (after
+- `bash ../../tools/check-app.sh`: all four checks PASS (after
   restoring the healthy Deployment).
 
 ## Check your work
@@ -241,7 +241,7 @@ that is when you will need it.
 
 - **Events expire.** After about an hour they are gone. If you
   are debugging something that happened yesterday, the events
-  will not help you — logs and a proper monitoring setup would.
+  will not help you: logs and a proper monitoring setup would.
   That is a real limitation, not a lab artefact.
 - **`kubectl top` shows usage, not limits.** A pod using 42Mi
   against a 256Mi limit is fine. A pod using 250Mi against a
@@ -256,4 +256,4 @@ that is when you will need it.
 - **`kubectl exec` is not a fix.** Anything you change inside a
   container is gone when the container is replaced. If you find
   the fix by hand inside a pod, write it into a manifest and
-  apply it — otherwise the next restart brings the fault back.
+  apply it: otherwise the next restart brings the fault back.
