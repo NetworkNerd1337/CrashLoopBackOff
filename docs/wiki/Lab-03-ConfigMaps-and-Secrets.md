@@ -2,13 +2,9 @@
 
 Move the app's configuration out of the image and into Kubernetes objects, and learn what happens when the wiring is wrong.
 
-| Time | Level | You need first |
-| --- | --- | --- |
-| About 45 minutes | Novice | Lab 02: the app is healthy again |
+Hardcode configuration into an image and you rebuild it just to change a greeting. Kubernetes gives you two objects for this: ConfigMaps for ordinary settings and Secrets for sensitive ones. You'll wire both into the app, then break the wiring three ways.
 
-## Purpose
-
-Hardcoding configuration into a container image means rebuilding the image to change a greeting. Kubernetes has two objects for configuration (ConfigMaps for ordinary settings, Secrets for sensitive ones) and this lab wires both into the app, then breaks the wiring three ways.
+About 45 minutes, after Lab 02 (the app is healthy again). Novice level.
 
 ## Concepts
 
@@ -29,7 +25,7 @@ flowchart LR
     VOL --> APP
 ```
 
-## Checkpoints
+## Self-check
 
 - The app serves the ConfigMap greeting and `/info` reports `greeting_source: configmap`.
 - You changed the greeting in the ConfigMap, saw that the pods did *not* pick it up, and restarted the rollout to apply it.
@@ -38,7 +34,7 @@ flowchart LR
 - Fault 3 showed healthy pods with the wrong behaviour, and you found it through `/info`, not through `kubectl get pods`.
 - `bash ../../tools/check-app.sh`: all four checks PASS.
 
-## Gotchas
+## Watch out for
 
 - **ConfigMaps and Secrets are namespaced.** `app-config` in `demo` is invisible to a pod in `default`.
 - **A Secret is base64, not encrypted.** Do not put real credentials in a manifest, and do not paste Secret output into an issue.

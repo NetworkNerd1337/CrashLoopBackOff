@@ -1,15 +1,10 @@
 # Lab 01: First Deployment
 
-Deploy the demo app with a Deployment and a Service, and learn to
-read what Kubernetes tells you about it.
+Deploy the demo app with a Deployment and a Service, and learn to read what Kubernetes tells you about it.
 
-> **Purpose:** this is the healthy baseline. Every later lab
-> breaks this app and you fix it, so first, know what "working"
-> looks like, and know the three commands that show it.
+This is the healthy baseline. Every later lab breaks this app and has you fix it, so it pays to know what "working" looks like first, and which three commands show it.
 
-| Time | Level | You need first |
-| --- | --- | --- |
-| About 45 minutes | Novice | Lab 00: a running cluster, the app image loaded |
+About 45 minutes. Lab 00 should be done: a running cluster with the app image loaded.
 
 ## What you are deploying
 
@@ -176,10 +171,10 @@ kubectl -n demo rollout status deployment/crashloop-app
 The Deployment does a rolling update: it creates new pods with
 the new greeting and removes the old ones, one at a time, so the
 app never goes down. Check with a fresh port-forward that the
-greeting changed: then change it back, because the later labs
+greeting changed, then change it back, because the later labs
 expect the original value.
 
-## Expected output
+## What you should see
 
 - `kubectl -n demo get pods`: 2 pods, `1/1 Running`, `0`
   restarts.
@@ -189,7 +184,7 @@ expect the original value.
   from Kubernetes!", version 1.0.0.
 - `curl http://localhost:8080/health`: `{"status": "ok"}`.
 
-## Check your work
+## Before you move on
 
 - [ ] `kubectl -n demo get pods`, 2/2 Ready, Running, 0 restarts.
 - [ ] `kubectl -n demo describe pod <name>`; all four Conditions True.
@@ -199,7 +194,7 @@ expect the original value.
       returns to 2.
 - [ ] `bash ../../tools/check-app.sh`; all four checks PASS.
 
-## Gotchas
+## Things that bite
 
 - **`ImagePullBackOff` on the first deploy** usually means the
   image was never loaded into the cluster. Go back to Lab 00

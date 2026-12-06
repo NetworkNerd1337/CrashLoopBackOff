@@ -1,18 +1,12 @@
 # Capstone: The Friday Incident
 
-Everything at once: the demo app is broken in four ways, nobody
-tells you what they are, and the fix is due before the demo. Use
-everything from Labs 00 to 06.
+Everything at once: the demo app is broken in four ways, nobody tells you what they are, and the fix is due before the demo. Use everything from Labs 00 to 06.
 
-> **Purpose:** the labs so far broke one thing at a time and told
-> you what it was. Real incidents do not. This capstone is a
-> realistic one: four faults, layered so each hides the next, and
-> a report to write when it is over, because fixing it is only
-> half the job.
+The labs so far broke one thing at a time and named it. Real incidents don't. This one has four faults, layered so each hides the next, and a report to write when it's over, because fixing it is only half the job.
 
-| Time | Level | You need first |
-| --- | --- | --- |
-| About 2 hours | Intermediate | Labs 00 to 06; all of them |
+Set aside about 2 hours. Intermediate level, and you need all of Labs 00 to 06.
+
+Stuck? The answers are in [SOLUTIONS.md](SOLUTIONS.md), spoilers and all.
 
 ## The situation
 
@@ -90,10 +84,8 @@ it, and check:
 - An Ingress that returned 503 now serves the app (`curl
   http://app.local/`).
 
-The correct values are all in the earlier labs: the image tag
-from Lab 01, the StorageClass from Lab 05, the selector from Lab
-01, the backend Service from Lab 04. Do not guess them, go and
-look.
+The correct values are all in the earlier labs. Don't guess them,
+go and look.
 
 ### 4. Verify end to end
 
@@ -118,7 +110,7 @@ Then copy the finished report somewhere you will keep it. In a
 real team, this report is the deliverable; the fixed cluster is
 just the prerequisite.
 
-## Expected output
+## Sample output
 
 - `bash verify.sh`: all six checks PASS.
 - `curl http://app.local/`: the app JSON.
@@ -138,7 +130,7 @@ just the prerequisite.
 - [ ] The app is healthy: `bash ../../tools/check-app.sh`; all
       four checks PASS.
 
-## Gotchas
+## Common snags
 
 - **The faults hide each other.** The storage fault is invisible
   until the image fault is fixed; the Ingress fault is invisible
@@ -146,7 +138,7 @@ just the prerequisite.
   it is how real incidents behave.
 - **Do not fix everything at once and then check.** If you
   change four files and the app works, you do not know which
-  change fixed what: and your incident report will be guesswork.
+  change fixed what, and your incident report will be guesswork.
   One fix, one proof, then the next.
 - **The visit counter resets in this capstone.** Step 1 deletes
   the PVC, which deletes the volume and the counter (reclaim

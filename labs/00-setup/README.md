@@ -1,17 +1,10 @@
 # Lab 00: Setup
 
-Install Docker, kind, and kubectl, create your first Kubernetes
-cluster, install the ingress controller, and build the demo app
-image.
+Install Docker, kind and kubectl, create your first Kubernetes cluster, install the ingress controller, and build the demo app image.
 
-> **Purpose:** nothing in this repo works without a cluster, so the
-> first lab is the cluster. By the end of it you have a real
-> Kubernetes control plane and two workers running as containers on
-> your laptop, and you can prove it with `kubectl get nodes`.
+Nothing else in this repo works without a cluster, so the cluster comes first. By the end you have a real Kubernetes control plane and two workers running as containers on your laptop, and `kubectl get nodes` proves it.
 
-| Time | Level | You need first |
-| --- | --- | --- |
-| About 1 hour | Novice | Docker, 8 GB of RAM, 20 GB of free disk |
+Plan on about an hour. You need Docker, 8 GB of RAM and 20 GB of free disk.
 
 ## What you are building
 
@@ -249,7 +242,7 @@ docker exec crashloop-worker crictl images | grep crashloop-app
 crashloop-worker ctr -n k8s.io images ls | grep crashloop-app`
 instead.)
 
-## Expected output
+## What you should see
 
 - `kubectl get nodes` shows three nodes, all `Ready`, version
   v1.37.0.
@@ -260,7 +253,7 @@ instead.)
 - `docker build` succeeds and `kind load` reports the image
   loaded on all three nodes.
 
-## Check your work
+## Verify it
 
 - [ ] `bash check-env.sh`: all 10 checks PASS.
 - [ ] `kubectl get nodes`: 3 nodes, all Ready, v1.37.0.
@@ -271,7 +264,7 @@ instead.)
 - [ ] `kubectl cluster-info`: prints the control-plane address
       without errors.
 
-## Gotchas
+## Where people trip
 
 - **The first cluster creation is slow.** The node image is about
   1 GB. If it fails halfway, run `kind delete cluster --name

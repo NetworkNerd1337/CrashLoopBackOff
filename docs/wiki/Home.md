@@ -2,28 +2,9 @@
 
 Kubernetes, broken on purpose, then fixed.
 
-You run a real Kubernetes cluster on your laptop with kind, deploy a small app, and break it every classic way: a bad image tag, a crashing command, a missing variable, an OOM kill, a wrong probe, a miswired Service, a claim that never binds. Then you diagnose and fix each one. It's written for novice to intermediate folks. Everything runs on real tools, nothing is simulated, and it costs $0.
+This wiki is the map: where to start, what each lab covers, and a few reference pages. The full overview, prerequisites and setup notes are in the [README](https://github.com/NetworkNerd1337/CrashLoopBackOff#readme). CrashLoopBackOff is one of six labs in the [Cloud Ops Series](https://ryanthomashuff.com/learning-labs/cloud-ops/).
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue?style=flat)](https://github.com/NetworkNerd1337/CrashLoopBackOff/blob/main/LICENSE) [![CI](https://img.shields.io/github/actions/workflow/status/NetworkNerd1337/CrashLoopBackOff/ci.yml?branch=main&label=CI&style=flat)](https://github.com/NetworkNerd1337/CrashLoopBackOff/actions)
-
-## The series
-
-This is one of six labs in the [Cloud Ops Series](https://ryanthomashuff.com/learning-labs/cloud-ops/). Same formula every time: one thing, built up lab by lab, on your laptop, for $0. Pick one, start at Lab 00, and go in order.
-
-1. [Breaking Prod](https://github.com/NetworkNerd1337/Breaking-Prod): network automation with Python, Netmiko and Ansible
-2. [Deploy on Friday](https://github.com/NetworkNerd1337/Deploy-on-Friday): CI/CD, shipping a Flask app through a real pipeline
-3. [State of Confusion](https://github.com/NetworkNerd1337/State-of-Confusion): Terraform and infrastructure as code, against LocalStack
-4. [Hallucination Station](https://github.com/NetworkNerd1337/Hallucination-Station): LLM apps on local models (RAG, evals, prompt injection)
-5. [Assume Breach](https://github.com/NetworkNerd1337/Assume-Breach): blue-team detection with Wazuh, Atomic Red Team and Sigma
-6. **CrashLoopBackOff** (this repo): Kubernetes, broken on purpose
-
-## Who this is for
-
-- Anyone who has stared at `CrashLoopBackOff` in a terminal and wanted to know what it actually means, and how to fix it.
-- Developers who deploy to Kubernetes (or want to) and have only ever run `kubectl apply` and hoped.
-- Anyone curious about Kubernetes who would rather learn it by breaking a cluster they own than by reading about it.
-
-You do not need a cloud account, a server, or any hardware beyond a laptop. You need a laptop with enough memory to run a small cluster (8 GB minimum, 16 GB recommended) and an internet connection for the one-time downloads.
 
 ## Pick a path
 
@@ -68,13 +49,3 @@ flowchart LR
 ```
 
 See [The Reference Cluster](The-Reference-Cluster) for the lab itself: its nodes, the demo app, networking, storage, and what "healthy" looks like.
-
-## Free, and not for sale
-
-This project exists because the knowledge to run Kubernetes should not be locked behind a paywall or a certification. Nothing here is sold. If it helps you, the best way to pay it back is to share it with someone who needs it, or to open an issue when something is wrong.
-
-## Where this wiki comes from
-
-These pages live in the repository under `docs/wiki/`, and a workflow (`.github/workflows/wiki.yml`) publishes them here on every push to `main`. That means edits made in the wiki editor are overwritten. To fix a page, edit the file in `docs/wiki/` and open a pull request. See [Maintaining This Wiki](Maintaining-This-Wiki).
-
-**Next:** [The Reference Cluster](The-Reference-Cluster)

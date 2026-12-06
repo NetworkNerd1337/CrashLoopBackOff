@@ -2,15 +2,11 @@
 
 Give the app memory that outlives its pods, and learn the three ways a volume claim can fail.
 
-| Time | Level | You need first |
-| --- | --- | --- |
-| About 45 minutes | Novice | Lab 04: the app is healthy and reachable |
+A pod's filesystem dies with the pod. Anything the app writes inside its own container is gone when the container is replaced, including the visit counter. A PersistentVolumeClaim is how data survives. You'll prove that, then break it three ways.
 
-## Purpose
+About 45 minutes, novice level, with the app healthy and reachable from Lab 04.
 
-A pod's filesystem dies with the pod. Anything the app writes to its own container is gone when the container is replaced, including the visit counter. A PersistentVolumeClaim is how data survives. This lab proves it, then breaks it three ways.
-
-## Concepts
+## Background
 
 - **A PersistentVolume (PV)** is a piece of real storage. **A PersistentVolumeClaim (PVC)** is a request for storage. **A StorageClass** names the provisioner that creates volumes on demand. The claim asks, the class provides.
 - **kind's `standard` class** uses the local-path provisioner (`rancher.io/local-path`): a directory on the node. It supports ReadWriteOnce only, and it deletes the volume when the claim is deleted (reclaim policy `Delete`). Those three facts explain all three faults.

@@ -1,17 +1,10 @@
 # Lab 02: CrashLoopBackOff
 
-Break the app in the five classic ways, and learn the diagnostic
-loop that fixes all of them.
+Break the app in the five classic ways, and learn the diagnostic loop that fixes all of them.
 
-> **Purpose:** this lab is the reason the repo is called what it
-> is. `CrashLoopBackOff` is the status you will see more than any
-> other in a Kubernetes career, and it is never the diagnosis; it
-> is the symptom. The diagnosis is always one command away, and
-> this lab teaches you which one.
+This lab is why the repo has its name. `CrashLoopBackOff` is the status you'll see more than any other in a Kubernetes career, and it's never the diagnosis. It's the symptom. The diagnosis is always one command away, and this lab shows you which one.
 
-| Time | Level | You need first |
-| --- | --- | --- |
-| About 1 hour | Novice | Lab 01: a healthy app you can break |
+Budget about an hour, starting from Lab 01 with a healthy app you can break. Novice level.
 
 ## The diagnostic loop
 
@@ -82,11 +75,7 @@ logs means the container never ran.
 
 Fix: apply `fixed/deployment.yaml` (tag 1.0.0).
 
-**The lesson:** an image reference is a promise that the image
-exists somewhere the node can reach. A typo in a tag is a typo
-that only shows up at deploy time. Pin your tags, and check them
-in CI: this repo's CI validates the manifests, which is exactly
-the kind of check that catches this before it reaches a cluster.
+An image reference is a promise that the image exists somewhere the node can reach, and a typo in a tag only shows up at deploy time. Pin your tags and check them in CI. This repo's CI validates the manifests, which is exactly the kind of check that catches this before it reaches a cluster.
 
 ### Fault 2: the container's command exits immediately
 
@@ -116,12 +105,7 @@ shows the same line again: the loop is visible in the logs.
 Fix: apply `fixed/deployment.yaml` (no `command:` at all; the
 image's own entrypoint runs gunicorn).
 
-**The lesson:** `command:` and `args:` override what the image
-does. They are powerful and easy to get wrong, and a container
-that exits immediately is almost always a bad command, a missing
-binary, or a bad entrypoint. The exit code is the clue: 1 is a
-generic failure, 127 is "command not found", 137 is the OOM-killer
-(see fault 4).
+`command:` and `args:` override what the image does. They're handy and easy to get wrong, and a container that exits right away is almost always a bad command, a missing binary or a bad entrypoint. The exit code is your clue: 1 is a generic failure, 127 is "command not found", and 137 is the OOM killer (see fault 4).
 
 ### Fault 3: the required environment variable is missing
 
@@ -148,12 +132,9 @@ serving a wrong default. The Deployment in this fault sets
 
 Fix: apply `fixed/deployment.yaml` (which sets APP_GREETING).
 
-**The lesson:** two faults can share a status and have nothing
-else in common. `CrashLoopBackOff` tells you the container keeps
-dying; it never tells you why. The logs do. And: an app that
-fails at startup on missing configuration is a feature, not a
-bug: it turns a silent misconfiguration into a loud, diagnosable
-crash. Lab 03 is about wiring that configuration correctly.
+Two faults can share a status and have nothing else in common. `CrashLoopBackOff` says the container keeps dying and never says why. The logs do.
+
+Also worth noticing: an app that fails at startup on missing configuration is a feature, not a bug. It turns a silent misconfiguration into a loud, diagnosable crash. Lab 03 is about wiring that configuration correctly.
 
 ### Fault 4: the app runs out of memory
 
@@ -181,13 +162,7 @@ error in its own code.
 Fix: apply `fixed/deployment.yaml` (no ALLOCATE_MB, limit back
 to 256Mi).
 
-**The lesson:** a memory limit is a hard ceiling, enforced by
-the kernel, not by the app. When a container is OOMKilled, the
-fix is either a bigger limit or less memory use, and you decide
-which by measuring, not guessing. `kubectl top pod` (Lab 06)
-shows actual usage. Setting a limit below what the app needs is
-a configuration fault, not an app bug, and it is invisible until
-the app actually uses the memory.
+A memory limit is a hard ceiling, enforced by the kernel and not by the app. When a container gets OOMKilled, the fix is a bigger limit or less memory use, and you pick by measuring, not guessing (`kubectl top pod` in Lab 06 shows actual usage). A limit set below what the app needs is a configuration fault, not an app bug, and you won't see it until the app actually uses the memory.
 
 ### Fault 5: the liveness probe checks a path that does not exist
 
@@ -218,15 +193,9 @@ asking the wrong question.
 
 Fix: apply `fixed/deployment.yaml` (liveness probe on `/health`).
 
-**The lesson:** a probe is a contract between you and
-Kubernetes: "this path, on this port, means alive." If the
-contract is wrong, Kubernetes enforces it anyway. Probes must
-test what the app actually serves, and the app's endpoints are
-in `../../app/app.py`, not in your memory of them. Lab 06 shows the
-other half: a readiness probe that fails the same way, with a
-completely different symptom.
+A probe is a contract between you and Kubernetes: "this path, on this port, means alive." If the contract is wrong, Kubernetes enforces it anyway. So probes have to test what the app actually serves, and the endpoints are in `../../app/app.py`, not in your memory of them. Lab 06 shows the other half: a readiness probe that fails the same way with a completely different symptom.
 
-## Expected output
+## What you should see
 
 After each fault and its fix, the app is healthy again:
 
@@ -234,7 +203,7 @@ After each fault and its fix, the app is healthy again:
   restarts (after the fix; restarts climb while a fault is live).
 - `bash ../../tools/check-app.sh`: all four checks PASS.
 
-## Check your work
+## Before you move on
 
 - [ ] For each of the five faults, you can say what the status
       was, what `describe` showed, and what the logs (or the
@@ -248,7 +217,7 @@ After each fault and its fix, the app is healthy again:
 - [ ] The app is healthy again: `bash ../../tools/check-app.sh`
       passes all four checks.
 
-## Gotchas
+## Things that bite
 
 - **The restart delay grows.** After several crashes, the
   kubelet waits up to 5 minutes between restarts. Do not sit and

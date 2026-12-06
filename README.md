@@ -62,7 +62,7 @@ broken and fixed:
 | [Capstone](labs/capstone/README.md) | A four-fault incident, end to end | Everything, under pressure, with a report |
 
 Each lab is self-contained: its own README, its own files, and a
-"Check your work" section so you know when you are done.
+a closing check so you know when you are done.
 
 ## Prerequisites
 

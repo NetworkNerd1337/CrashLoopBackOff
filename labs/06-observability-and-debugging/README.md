@@ -1,17 +1,10 @@
 # Lab 06: Observability and Debugging
 
-See inside the cluster: logs, events, resource usage, and the
-difference between "alive" and "ready", plus a playbook for the
-day something breaks and you do not know why.
+See inside the cluster: logs, events, resource usage, and the difference between "alive" and "ready", plus a playbook for the day something breaks and you don't know why.
 
-> **Purpose:** Labs 02 to 05 each broke one thing and told you what
-> it was. Real incidents do not come labelled. This lab is the
-> toolkit for the unlabelled ones: what each signal means, where
-> it lives, and the order to check them in.
+Labs 02 to 05 each broke one thing and told you what it was. Real incidents don't come labelled. This lab is the toolkit for the unlabelled ones: what each signal means, where it lives, and the order to check them in.
 
-| Time | Level | You need first |
-| --- | --- | --- |
-| About 1 hour | Novice | Lab 05: the app is healthy, data is persistent |
+About an hour, novice level. Come in with the app healthy and its data persistent (Lab 05).
 
 ## The signals, and where they live
 
@@ -128,7 +121,7 @@ kubectl apply -f manifests/deployment-readiness.yaml
 kubectl -n demo get pods
 ```
 
-The pods are `Running`: but `READY` says `0/1`, and the restart
+The pods are `Running`, but `READY` says `0/1`, and the restart
 count stays at 0. The liveness probe (`/health`) passes, so the
 container is never restarted. The readiness probe (`/healthz`)
 fails, so the pod is never marked Ready, and the Service sends
@@ -212,7 +205,7 @@ order. Do not skip steps; each one rules something out.
 Write the playbook down somewhere you will find it at 2 a.m.,
 that is when you will need it.
 
-## Expected output
+## What you should see
 
 - `kubectl top pods -n demo`: CPU and memory for the app pods.
 - `kubectl top nodes`: CPU and memory for the three nodes.
@@ -222,7 +215,7 @@ that is when you will need it.
 - `bash ../../tools/check-app.sh`: all four checks PASS (after
   restoring the healthy Deployment).
 
-## Check your work
+## How to tell you're done
 
 - [ ] You can get logs for a pod by name and by label, live and
       historical, and you know when `--previous` matters.
@@ -237,7 +230,7 @@ that is when you will need it.
 - [ ] You can recite the debugging playbook in order, without
       looking.
 
-## Gotchas
+## Things that bite
 
 - **Events expire.** After about an hour they are gone. If you
   are debugging something that happened yesterday, the events

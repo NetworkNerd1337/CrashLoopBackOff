@@ -17,6 +17,8 @@ Three node containers, one demo app, one ingress controller) all on your laptop:
 | crashloop-app | Small Flask service: `/`, `/health`, `/ready`, `/visits`, `/info`, `/eat` | 1.0.0 (built from `app/`) |
 | metrics-server | Resource usage for `kubectl top` (installed in Lab 06) | v0.9.1 |
 
+A note on ingress-nginx: the project was archived in 2026, so it won't get new releases. The version pinned here (v1.15.1) is fine for a throwaway local kind cluster, and nothing in these labs needs anything newer. Gateway API is where the ecosystem is heading, so if you build something real after this, look there first.
+
 The cluster config is in `labs/00-setup/kind-config.yaml`. The node image is pinned by digest (`kindest/node:v1.37.0@sha256:a1ed56cf…`), so the cluster you build is the one these labs were written against.
 
 ```mermaid

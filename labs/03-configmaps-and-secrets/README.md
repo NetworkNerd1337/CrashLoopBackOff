@@ -1,17 +1,10 @@
 # Lab 03: ConfigMaps and Secrets
 
-Move the app's configuration out of the image and into Kubernetes
-objects: and learn what happens when the wiring is wrong.
+Move the app's configuration out of the image and into Kubernetes objects, then see what happens when the wiring is wrong.
 
-> **Purpose:** hardcoding configuration into a container image
-> means rebuilding the image to change a greeting. Kubernetes has
-> two objects for configuration: ConfigMaps for ordinary settings,
-> Secrets for sensitive ones: and this lab wires both into the
-> app, then breaks the wiring three ways.
+Hardcode configuration into an image and you rebuild it just to change a greeting. Kubernetes gives you two objects for this: ConfigMaps for ordinary settings and Secrets for sensitive ones. You'll wire both into the app, then break the wiring three ways.
 
-| Time | Level | You need first |
-| --- | --- | --- |
-| About 45 minutes | Novice | Lab 02: the app is healthy again |
+About 45 minutes, after Lab 02 (the app is healthy again). Novice level.
 
 ## ConfigMaps and Secrets, in one paragraph each
 
@@ -89,7 +82,7 @@ to something of your own, then:
 kubectl apply -f manifests/configmap.yaml
 ```
 
-Now wait: and watch what does *not* happen. The pods keep
+Now wait, and watch what does *not* happen. The pods keep
 serving the old greeting, because they read the ConfigMap as
 environment variables at startup, and environment variables do
 not change while a process runs. Restart the pods:
@@ -176,7 +169,7 @@ works, but it is not reading what you think it is reading. Fix it
 by re-applying `manifests/deployment.yaml`, then confirm
 `greeting_source` is `configmap` again.
 
-## Expected output
+## What you should see
 
 - `kubectl -n demo get pods`: 2 pods, `1/1 Running`, `0`
   restarts.
@@ -186,7 +179,7 @@ by re-applying `manifests/deployment.yaml`, then confirm
   "configmap"`, `api_key_set: true`, and no secret value anywhere
   in the output.
 
-## Check your work
+## How to tell you're done
 
 - [ ] The app serves the ConfigMap greeting and `/info` reports
       `greeting_source: configmap`.
@@ -201,7 +194,7 @@ by re-applying `manifests/deployment.yaml`, then confirm
       you found it through `/info`, not through `kubectl get pods`.
 - [ ] `bash ../../tools/check-app.sh`; all four checks PASS.
 
-## Gotchas
+## Common snags
 
 - **ConfigMaps and Secrets are namespaced.** `app-config` in
   `demo` is invisible to a pod in `default`. A "not found" error

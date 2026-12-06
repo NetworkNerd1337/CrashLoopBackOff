@@ -1,17 +1,10 @@
 # Lab 04: Services and Ingress
 
-Give the app a front door: how Services find pods, how DNS works
-inside the cluster, and how an Ingress routes the outside world
-to the right Service.
+Give the app a front door: how Services find pods, how DNS works inside the cluster, and how an Ingress routes the outside world to the right Service.
 
-> **Purpose:** Lab 01's port-forward was a debugging trick. A real
-> app needs a real address. This lab is the networking spine of the
-> repo: Service discovery, DNS, and Ingress, and three faults
-> that each break a different link in the chain.
+Lab 01's port-forward was a debugging trick, and a real app needs a real address. This is the networking spine of the repo (Service discovery, DNS and Ingress), plus three faults that each break a different link in the chain.
 
-| Time | Level | You need first |
-| --- | --- | --- |
-| About 1 hour | Novice | Lab 03: the app is healthy, the ingress controller is installed |
+Roughly an hour, novice level. Lab 03 should be done, with the app healthy and the ingress controller installed.
 
 ## How the pieces fit
 
@@ -41,6 +34,8 @@ to the right Service.
   its own: a controller (here ingress-nginx, installed in Lab 00)
   reads it and configures itself. The `ingressClassName: nginx`
   field is what tells this controller the Ingress is its job.
+
+A note on ingress-nginx: the project was archived in 2026, so it won't get new releases. The version pinned here (v1.15.1) is fine for a throwaway local kind cluster, and nothing in these labs needs anything newer. Gateway API is where the ecosystem is heading, so if you build something real after this, look there first.
 
 ## Steps
 
@@ -185,7 +180,7 @@ The controller's log shows the backend lookup failing. Fix: re-apply
   a ConfigMap!".
 - `curl http://app.local/health`: `{"status": "ok"}`.
 
-## Check your work
+## How to tell you're done
 
 - [ ] The Service has two endpoints, and you can say what an
       Endpoints object is.
@@ -200,7 +195,7 @@ The controller's log shows the backend lookup failing. Fix: re-apply
       it in the Ingress backend name.
 - [ ] `bash ../../tools/check-app.sh`; all four checks PASS.
 
-## Gotchas
+## Watch out for
 
 - **An Ingress without a controller is a wish, not a route.**
   The object applies fine and does nothing. If `curl

@@ -19,7 +19,7 @@ Open an issue: that is how the labs get better.
 - Keep the change small and focused: one lab, one fix, one idea.
 - Every lab README must stay complete and teach the concept, not
   just list commands. If you change a step, update the expected
-  output and the "Check your work" section to match.
+  output and the closing check to match.
 - Every Kubernetes manifest must be valid YAML with correct
   `apiVersion` and `kind` for Kubernetes v1.37. Run the repo's CI
   checks locally before opening the pull request (see below).

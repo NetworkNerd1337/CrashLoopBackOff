@@ -1,8 +1,3 @@
-# CAPSTONE: fault 1 of 4: the image tag does not exist.
-#
-# Same fault as Lab 02, now hidden among three others. The pods
-# cannot even start: ImagePullBackOff. Diagnose it first; nothing
-# else can be checked until a pod runs.
 apiVersion: apps/v1
 kind: Deployment
 metadata:

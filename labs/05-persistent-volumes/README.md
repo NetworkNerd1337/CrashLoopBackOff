@@ -1,17 +1,10 @@
 # Lab 05: Persistent Volumes
 
-Give the app memory that outlives its pods, and learn the three
-ways a volume claim can fail.
+Give the app memory that outlives its pods, and learn the three ways a volume claim can fail.
 
-> **Purpose:** a pod's filesystem dies with the pod. Anything the
-> app writes to its own container is gone when the container is
-> replaced: including the visit counter. A PersistentVolumeClaim
-> is how data survives. This lab proves it, then breaks it three
-> ways.
+A pod's filesystem dies with the pod. Anything the app writes inside its own container is gone when the container is replaced, including the visit counter. A PersistentVolumeClaim is how data survives. You'll prove that, then break it three ways.
 
-| Time | Level | You need first |
-| --- | --- | --- |
-| About 45 minutes | Novice | Lab 04: the app is healthy and reachable |
+About 45 minutes, novice level, with the app healthy and reachable from Lab 04.
 
 ## The storage model, in one paragraph each
 
@@ -27,8 +20,8 @@ kind ships one StorageClass, `standard`, backed by the
 local-path provisioner (`rancher.io/local-path`). It creates a
 directory on the node for each volume. It supports
 **ReadWriteOnce only**: one node can mount the volume at a time.
-It deletes the volume: and the data; when the claim is deleted
-(reclaim policy `Delete`). Those three facts explain all three
+It deletes the volume, and the data with it, when the claim is
+deleted (reclaim policy `Delete`). Those three facts explain all three
 faults in this lab.
 
 ## Steps
@@ -187,7 +180,7 @@ kubectl apply -f manifests/deployment.yaml
 kubectl -n demo get pods
 ```
 
-## Expected output
+## Sample output
 
 - `kubectl -n demo get pvc`: `app-data`, `Bound`, 1Gi.
 - `kubectl -n demo get pv`: one PV, `Bound`, provisioner
@@ -209,7 +202,7 @@ kubectl -n demo get pods
 - [ ] You saw deleting a PVC delete its data, and you know the
       reclaim policy is the reason.
 
-## Gotchas
+## Watch out for
 
 - **Deleting a PVC deletes its data on kind.** Reclaim policy
   `Delete` means the volume: the directory on the node, is

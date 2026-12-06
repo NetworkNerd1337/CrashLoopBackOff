@@ -2,13 +2,9 @@
 
 Deploy the demo app with a Deployment and a Service, and learn to read what Kubernetes tells you about it.
 
-| Time | Level | You need first |
-| --- | --- | --- |
-| About 45 minutes | Novice | Lab 00: a running cluster, the app image loaded |
+This is the healthy baseline. Every later lab breaks this app and has you fix it, so it pays to know what "working" looks like first, and which three commands show it.
 
-## Purpose
-
-This is the healthy baseline. Every later lab breaks this app and you fix it, so first, know what "working" looks like, and know the three commands that show it.
+About 45 minutes. Lab 00 should be done: a running cluster with the app image loaded.
 
 ## Concepts
 
@@ -25,7 +21,7 @@ This is the healthy baseline. Every later lab breaks this app and you fix it, so
 - Scaling to 4 and back to 2 works, and the replica count returns to 2.
 - `bash ../../tools/check-app.sh`: all four checks PASS.
 
-## Gotchas
+## Where people trip
 
 - **`ImagePullBackOff` on the first deploy** usually means the image was never loaded into the cluster. Go back to Lab 00 step 8: `kind load docker-image crashloop-app:1.0.0 --name crashloop`.
 - **A pod stuck in `ContainerCreating`** for more than a minute is usually the image pull or a volume mount. `kubectl describe pod` tells you which, read the Events section, not just the status column.

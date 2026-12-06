@@ -2,15 +2,11 @@
 
 Break the app in the five classic ways, and learn the diagnostic loop that fixes all of them.
 
-| Time | Level | You need first |
-| --- | --- | --- |
-| About 1 hour | Novice | Lab 01: a healthy app you can break |
+This lab is why the repo has its name. `CrashLoopBackOff` is the status you'll see more than any other in a Kubernetes career, and it's never the diagnosis. It's the symptom. The diagnosis is always one command away, and this lab shows you which one.
 
-## Purpose
+Budget about an hour, starting from Lab 01 with a healthy app you can break. Novice level.
 
-`CrashLoopBackOff` is the status you will see more than any other in a Kubernetes career, and it is never the diagnosis; it is the symptom. The diagnosis is always one command away, and this lab teaches you which one.
-
-## Concepts
+## Ideas to hold onto
 
 - **The diagnostic loop, in order:** `kubectl get pods` (what is the status?) → `kubectl describe pod` (what happened? read Events and Last State) → `kubectl logs` (what did the app say?) → `kubectl logs --previous` (what did the *dead* container say?) → `kubectl get events` (what else happened?).
 - **The five faults, one cause each:** a tag that does not exist (ImagePullBackOff, no logs; the container never started); a command that exits immediately (exit code 1); a missing environment variable (KeyError in the logs); memory over the limit (OOMKilled, exit code 137, clean logs); a liveness probe on a path that does not exist (restarts with clean logs. Kubernetes killing a healthy container).
@@ -35,7 +31,7 @@ flowchart LR
 - You can explain the difference between `ImagePullBackOff` and `CrashLoopBackOff`, and what `OOMKilled` and exit code 137 mean.
 - The app is healthy again: `bash ../../tools/check-app.sh` passes all four checks.
 
-## Gotchas
+## Where people trip
 
 - **Two faults can look identical.** Faults 2, 3, 4, and 5 all show `CrashLoopBackOff`. Never diagnose from the status column alone.
 - **`kubectl logs` without `--previous` shows the current container only.** If it just started, the output is empty; that does not mean there is nothing to see.
