@@ -50,6 +50,14 @@ flowchart LR
 
 See [The Reference Cluster](The-Reference-Cluster) for the lab itself: its nodes, the demo app, networking, storage, and what "healthy" looks like.
 
+## Answers
+
+**Spoiler warning.** `labs/capstone/SOLUTIONS.md` names all four capstone faults and their fixes. Lab 02 ships `fixed/deployment.yaml`, the repaired manifest for each fault it has you diagnose, and Labs 03 to 05 keep the working manifests in `manifests/` next to the `broken/` ones, so listing a lab folder shows the intended end state.
+
+Everything is on `main`; there is no solutions branch. Diagnose the capstone yourself before you open `SOLUTIONS.md`, and use `labs/capstone/verify.sh` to check your work.
+
+Try each lab on your own first. Using these when you are truly stuck is fine.
+
 ## The series
 
 This is one of six labs in the Cloud Ops Series. Same formula every time: one thing, built up lab by lab, on your laptop, for $0. Pick any of them, start at Lab 00, and go in order inside that repo. You don't need to have done the others first.

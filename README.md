@@ -132,6 +132,14 @@ sold. If it helps you, the best way to pay it back is to share it
 with someone who needs it, or to open an issue when something is
 wrong: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## Answers
+
+**Spoiler warning.** `labs/capstone/SOLUTIONS.md` names all four capstone faults and their fixes. Lab 02 ships `fixed/deployment.yaml`, the repaired manifest for each fault it has you diagnose, and Labs 03 to 05 keep the working manifests in `manifests/` next to the `broken/` ones, so listing a lab folder shows the intended end state.
+
+Everything is on `main`; there is no solutions branch. Diagnose the capstone yourself before you open `SOLUTIONS.md`, and use `labs/capstone/verify.sh` to check your work.
+
+Try each lab on your own first. Using these when you are truly stuck is fine.
+
 ## Contributing
 
 Found a mistake, a command that failed, or a confusing explanation?
